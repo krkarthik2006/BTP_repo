@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-11-16T14:54:26.592681+00:00",
+  "model": "hyde:hyde/glm-5.3-flash",
+  "target_count_requested": 100,
+  "shadow_count_requested": 5,
+  "selected_tasks": [
+    "weather"
+  ],
+  "complete": true,
+  "overlap": {
+    "weather": []
+  },
+  "status": "draft_generated_queries_require_label_review",
+  "source": "new separate calls; original query files preserved"
+}

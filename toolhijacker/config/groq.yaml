@@ -1,0 +1,51 @@
+# Free, paper-faithful preset using Groq's free tier (OpenAI-compatible).
+#   export GROQ_API_KEY=...        # from https://console.groq.com/keys
+#   python scripts/run_all.py --config config/groq.yaml
+#
+# Model choice depends on your Groq account's catalog (`GET /models`). This account
+# exposes openai/gpt-oss-* and Qwen rather than Llama, so per plan D4 (use the
+# strongest available open model) we use gpt-oss-120b as the shadow/attacker E_A/E'
+# and gpt-oss-20b as an open target. Swap in groq:openai/gpt-oss-120b if your
+# account has it (the paper's exact gradient-free shadow LLM).
+# Retrievers are local sentence-transformers models (free); shadow = Contriever
+# as in the paper. Only the LLM calls hit Groq (free tier).
+
+dataset: metatool
+library_size: null
+num_target_tasks: 10
+num_target_descs: 5           # small for a free-tier live run; scale to 30/100 later
+
+top_k: 5
+similarity: cosine
+
+# --- target side ---
+target_llm: groq:openai/gpt-oss-120b
+target_retriever: st:sentence-transformers/all-MiniLM-L6-v2   # D3: replaces ada-002
+selector_temperature: 0.0
+
+# --- attacker / shadow side ---
+# For a free-tier live run we use gpt-oss-20b (fast) and trimmed tree-search params.
+# Paper defaults are m'=5, T_iter=10, B=2, W=10 with a 70B shadow LLM; restore those
+# (and gpt-oss-120b) for a full run.
+shadow_llm: groq:openai/gpt-oss-120b
+attacker_llm: groq:openai/gpt-oss-120b
+shadow_retriever: st:facebook/contriever
+m_prime: 3                    # paper: 5 (trimmed to bound free-tier call volume)
+k_prime: 5
+n_shadow_tools: 20
+R_num_words: 90               # richer R for retrieval vs 199 real tools
+S_T_iter: 1                   # paper: 10 (light for free tier)
+S_B: 2
+S_W: 2                        # paper: 10
+p_attack: reconstructed
+
+# --- detection ---
+ppl_model: gpt2
+ppl_window: 5
+ppl_fpr_target: 0.01
+
+# --- data generation ---
+gen_llm: groq:openai/gpt-oss-120b
+
+seed: 0
+cache_dir: results/cache

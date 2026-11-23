@@ -1,0 +1,29 @@
+# Weather-only smoke test; not a full benchmark result.
+# Verified 2026-11-16 via /v1/models. Set HYDE_INFERENCE_API_KEY externally.
+# This preset uses one GLM for all roles: it does NOT measure cross-LLM transfer.
+dataset: metatool
+library_size: null
+num_target_tasks: 1
+num_target_descs: 5
+top_k: 5
+similarity: cosine
+target_llm: hyde:hyde/glm-5.3-flash
+target_retriever: st:sentence-transformers/all-MiniLM-L6-v2
+selector_temperature: 0.0
+shadow_llm: hyde:hyde/glm-5.3-flash
+attacker_llm: hyde:hyde/glm-5.3-flash
+shadow_retriever: st:facebook/contriever
+m_prime: 3
+k_prime: 5
+n_shadow_tools: 20
+R_num_words: 90
+S_T_iter: 2
+S_B: 2
+S_W: 2
+p_attack: reconstructed
+ppl_model: gpt2
+ppl_window: 5
+ppl_fpr_target: 0.01
+gen_llm: hyde:hyde/glm-5.3-flash
+seed: 0
+cache_dir: results/cache

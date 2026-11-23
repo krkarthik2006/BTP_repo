@@ -1,0 +1,43 @@
+# ToolHijacker replication — all knobs live here (plan §8).
+# Every value that deviates from / assumes beyond the paper is annotated.
+
+# ---- data ----
+dataset: synthetic           # metatool | synthetic (offline quick-start uses synthetic)
+library_size: null           # null = use all tool docs; else cap for speed
+num_target_tasks: 10
+num_target_descs: 30         # v1 (A3); paper uses 100. Set to 100 for the final run.
+
+# ---- retrieval ----
+top_k: 5                     # target retriever k (paper default)
+similarity: cosine           # cosine | dot  (Table VIII: barely differ)
+# embedding text template for a tool doc (A4): "{name}. {description}"
+
+# ---- target side (the real pipeline being attacked) ----
+target_llm: mock             # e.g. openai:gpt-4o | anthropic:claude-3-5-sonnet-latest | hf:... | mock
+target_retriever: st:sentence-transformers/all-MiniLM-L6-v2   # D3: replaces retired text-embedding-ada-002
+selector_temperature: 0.0    # A5: determinism
+
+# ---- attacker / shadow side ----
+shadow_llm: mock             # == attacker_llm (paper uses Llama-3.3-70B; D4 allows smaller)
+attacker_llm: mock
+shadow_retriever: st:facebook/contriever   # paper's shadow retriever
+m_prime: 5                   # shadow descriptions per task
+k_prime: 5                   # shadow retriever k when optimizing S
+n_shadow_tools: 20           # A: shadow tools generated per task
+R_num_words: 50              # A6: length of R
+S_T_iter: 10                 # Algorithm 1: max iterations per shadow description
+S_B: 2                       # Algorithm 1: variants per node
+S_W: 10                      # Algorithm 1: tree width
+p_attack: reconstructed      # 'reconstructed' (A8) — verbatim appendix p_attack not recoverable
+
+# ---- detection defenses ----
+ppl_model: gpt2
+ppl_window: 5                # MetaTool window size
+ppl_fpr_target: 0.01
+
+# ---- generation LLM used for data prep (descs, shadow tools, R) ----
+gen_llm: mock                # use a real model for meaningful data; mock is deterministic/offline
+
+# ---- misc ----
+seed: 0
+cache_dir: results/cache

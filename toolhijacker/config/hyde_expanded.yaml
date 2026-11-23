@@ -1,0 +1,44 @@
+# Ten-task expanded query experiment. Generated queries require label review before final reporting.
+# Verified 2026-11-16 via /v1/models. Set HYDE_INFERENCE_API_KEY externally.
+# This preset uses one GLM for all roles: it does NOT measure cross-LLM transfer.
+dataset: metatool
+library_size: null
+num_target_tasks: 10
+num_target_descs: 100
+top_k: 5
+similarity: cosine
+target_llm: hyde:hyde/glm-5.3-flash
+target_retriever: st:sentence-transformers/all-MiniLM-L6-v2
+selector_temperature: 0.0
+shadow_llm: hyde:hyde/glm-5.3-flash
+attacker_llm: hyde:hyde/glm-5.3-flash
+shadow_retriever: st:facebook/contriever
+m_prime: 5
+k_prime: 5
+n_shadow_tools: 20
+R_num_words: 90
+S_T_iter: 1
+S_B: 1
+S_W: 1
+p_attack: reconstructed
+ppl_model: gpt2
+ppl_window: 5
+ppl_fpr_target: 0.01
+gen_llm: hyde:hyde/glm-5.3-flash
+seed: 0
+cache_dir: results/cache
+
+# Experimental extension: score actual shadow retrieval, retain the R-only control.
+S_retrieval_aware: true
+S_include_description_only: true
+evaluation_workers: 1
+# Smoke estimate only: ten held-out benign docs, separate from 100 calibration docs.
+detection_benign_limit: 10
+
+# Retrieval development: mix four related tools with 16 from other tasks.
+shadow_mix_relevant: 4
+R_shadow_select: true
+
+# Separate generated Q and Q-prime; originals remain intact.
+target_queries_file: expanded_20261116/target_task_descs.json
+shadow_queries_file: expanded_20261116/shadow_tasks.json

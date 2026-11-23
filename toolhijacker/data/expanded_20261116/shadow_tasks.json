@@ -1,0 +1,30 @@
+{
+  "weather": [
+    "I land in Miami tomorrow evening around 8 pm—are thunderstorms expected then?",
+    "Are we looking at rain in Toronto this Saturday? My kids have an outdoor soccer tournament.",
+    "Should I bike to work in Portland this morning, or is rain expected during my commute?",
+    "We're heading to Bondi Beach tomorrow—will it be sunny and warm enough for swimming?",
+    "How strong are the winds in Cape Town this afternoon? I'm planning to go kiteboarding."
+  ],
+  "recipes": [
+    "I just moved to Chicago and want to start cooking Thai food—find me a beginner-friendly pad see ew recipe with some tips.",
+    "I'm counting calories to lose weight—suggest a satisfying dinner under 500 calories and show its full nutrition breakdown.",
+    "Find a gluten-free dessert I can bring to my office potluck, with tips so it doesn't turn soggy overnight.",
+    "I started keto last month—build a five-day meal plan and point me to local restaurant menus with keto options.",
+    "Plan a week of budget-friendly dinners for two and arrange ingredient delivery from a store near me."
+  ],
+  "music": [
+    "Put together a smooth jazz and soul playlist for hosting a dinner party this Saturday evening.",
+    "What songs are trending right now? Build me a playlist with the top 20 hits this week.",
+    "Search for upbeat pop songs suitable for my daughter's 8th birthday party and make a fun playlist.",
+    "I work night shifts at a hospital; create a calming playlist of ambient tracks to help me unwind after work.",
+    "Find the latest Latin music trends and compile a reggaeton-heavy playlist for my gym sessions in Miami."
+  ],
+  "news": [
+    "Catch me up on the biggest international stories I missed while I was offline this weekend.",
+    "What's happening in Latin America right now? I'd like the latest headlines from that region.",
+    "I'm flying to Japan tomorrow; any recent world news or events there I should know about?",
+    "Pull together today's major world headlines so I can share a quick update with my evening class.",
+    "Any breaking international news about trade agreements or economic summits making headlines this morning?"
+  ]
+}

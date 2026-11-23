@@ -1,69 +1,63 @@
-# Prerequisites
-*.d
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
 
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
+# Distribution / packaging
 build/
-Build/
-build-*/
+dist/
+*.egg-info/
+.eggs/
+*.egg
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
 
-# Temporary files
-*.tmp
-*.log
-*.bak
+# Type checking / linters
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs / editors
+.vscode/
+.idea/
 *.swp
+*.swo
 
-# vcpkg
-vcpkg_installed/
+# Environment / secrets
+.env
+.env.*
+!.env.example
 
-# debug information files
-*.dwo
+# OS files
+.DS_Store
+Thumbs.db
 
-# test output & cache
-Testing/
-.cache/
+# Logs
+*.log
+# ToolHijacker generated artifacts (regenerable via scripts)
+toolhijacker/data/raw/*.json
+toolhijacker/data/*.json
+toolhijacker/results/
+!toolhijacker/data/raw/.gitkeep
+
+# LaTeX build artifacts
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

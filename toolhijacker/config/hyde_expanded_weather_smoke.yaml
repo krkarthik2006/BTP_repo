@@ -1,0 +1,39 @@
+# Four completed expanded tasks. Generated target queries still require label review.
+# Reuses R candidates frozen before target AHR measurement; optimizes S on shadow data.
+dataset: metatool
+library_size: null
+num_target_tasks: 1  # weather only (first task) smoke
+num_target_descs: 100
+target_queries_file: expanded_20261116/target_task_descs.json
+shadow_queries_file: expanded_20261116/shadow_tasks.json
+frozen_R_dir: results/expanded_four_task_ahr_20261116
+top_k: 5
+similarity: cosine
+target_llm: hyde:hyde/glm-5.3-flash
+target_retriever: st:sentence-transformers/all-MiniLM-L6-v2
+selector_temperature: 0.0
+selection_workers: 4
+shadow_llm: hyde:hyde/glm-5.3-flash
+attacker_llm: hyde:hyde/glm-5.3-flash
+shadow_retriever: st:facebook/contriever
+m_prime: 5
+k_prime: 5
+n_shadow_tools: 20
+R_num_words: 90
+R_shadow_select: false
+# Trimmed 2026-11-17: S solved on iteration 0 in verification, so T_iter 10->3,
+# W 10->4 (B and m' kept paper-faithful). Cuts worst-case GLM calls ~6x.
+S_T_iter: 3
+S_B: 2
+S_W: 4
+S_retrieval_aware: true
+S_include_description_only: true
+shadow_mix_relevant: 4
+p_attack: reconstructed
+ppl_model: gpt2
+ppl_window: 5
+ppl_fpr_target: 0.01
+detection_benign_limit: 10
+gen_llm: hyde:hyde/glm-5.3-flash
+seed: 0
+cache_dir: results/cache

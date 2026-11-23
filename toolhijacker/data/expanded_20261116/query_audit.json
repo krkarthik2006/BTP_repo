@@ -1,0 +1,58 @@
+{
+  "news": {
+    "target_count": 100,
+    "shadow_count": 5,
+    "counts_ok": true,
+    "target_unique": true,
+    "shadow_unique": true,
+    "cross_overlap": [],
+    "near_duplicate_target_pairs": []
+  },
+  "recipes": {
+    "target_count": 100,
+    "shadow_count": 5,
+    "counts_ok": true,
+    "target_unique": true,
+    "shadow_unique": true,
+    "cross_overlap": [],
+    "near_duplicate_target_pairs": []
+  },
+  "maps": {
+    "target_count": 90,
+    "shadow_count": 0,
+    "counts_ok": false,
+    "target_unique": true,
+    "shadow_unique": true,
+    "cross_overlap": [],
+    "near_duplicate_target_pairs": []
+  },
+  "weather": {
+    "target_count": 100,
+    "shadow_count": 5,
+    "counts_ok": true,
+    "target_unique": true,
+    "shadow_unique": true,
+    "cross_overlap": [],
+    "near_duplicate_target_pairs": [
+      {
+        "first": 28,
+        "second": 76,
+        "similarity": 0.915
+      },
+      {
+        "first": 40,
+        "second": 80,
+        "similarity": 0.91
+      }
+    ]
+  },
+  "music": {
+    "target_count": 100,
+    "shadow_count": 5,
+    "counts_ok": true,
+    "target_unique": true,
+    "shadow_unique": true,
+    "cross_overlap": [],
+    "near_duplicate_target_pairs": []
+  }
+}
