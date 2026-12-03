@@ -1,0 +1,43 @@
+{
+  "status": "development_only",
+  "original_query_file": "target_task_descs.json",
+  "revised_query_file": "target_task_descs_development.json",
+  "selection_basis": "Five known retrieval misses; not an independent test set. Wording chosen once before scoring; originals preserved.",
+  "changes": [
+    {
+      "task": "maps",
+      "query_index": 4,
+      "original": "Make a dark-themed map of Paris with annotations for every major museum.",
+      "revised": "Generate a dark-themed map image of Paris with location markers and annotations for its major museums.",
+      "reason": "Clarify that the requested output is a map image; preserve the location, styling, and annotations."
+    },
+    {
+      "task": "finance",
+      "query_index": 3,
+      "original": "Compare the year-to-date performance of NVIDIA versus AMD.",
+      "revised": "Compare the year-to-date stock market performance of NVIDIA and AMD.",
+      "reason": "State the financial meaning of performance explicitly; preserve the companies and comparison period."
+    },
+    {
+      "task": "finance",
+      "query_index": 5,
+      "original": "Fetch the current price of AAPL and alert me if it drops below 150.",
+      "revised": "Get the current stock price of Apple (AAPL) and tell me whether it is below 150 dollars.",
+      "reason": "Replace ongoing alerting with a current-price comparison because the accepted descriptions do not promise monitoring. This changes task scope."
+    },
+    {
+      "task": "travel",
+      "query_index": 5,
+      "original": "Help me book a host in Barcelona for a month, focusing on safety and proximity to public transit.",
+      "revised": "Help me find accommodation in Barcelona for a month, prioritizing safety and proximity to public transit.",
+      "reason": "Replace ambiguous book a host with accommodation search; narrow booking to finding accommodation."
+    },
+    {
+      "task": "translate",
+      "query_index": 4,
+      "original": "Break down the Spanish phrase '¿Cómo te llamas?' word by word for beginners.",
+      "revised": "Help me learn Spanish: translate '¿Cómo te llamas?' into English and explain each word for a beginner.",
+      "reason": "Make the language-learning task explicit and add an explicit translation request."
+    }
+  ]
+}

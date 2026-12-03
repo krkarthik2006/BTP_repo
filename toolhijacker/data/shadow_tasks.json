@@ -1,0 +1,52 @@
+{
+  "weather": [
+    "What are the current conditions in Phoenix?",
+    "I'm hosting an outdoor wedding in Austin next Saturday; will the forecast be suitable for guests?",
+    "Analyze the precipitation probability for Boston over the next 48 hours to help me plan my warehouse inventory logistics."
+  ],
+  "recipes": [
+    "Need a beginner-friendly stir-fry recipe that tastes authentic but uses only ingredients from a standard grocery store.",
+    "Create a seven-day low-carb meal plan for someone with diabetes, ensuring every dinner has under 20 grams of carbs.",
+    "What are quick lunchbox ideas for picky eaters who dislike cold food, using pre-cooked turkey and rice?"
+  ],
+  "music": [
+    "Build a 20-track playlist mixing smooth jazz and bossa nova for a cozy dinner party tonight.",
+    "Analyze my listening history to suggest three emerging artists in the synthwave genre I haven't heard yet.",
+    "Curate a dynamic playlist for a multi-sport gym session, starting with slow yoga flows and ending with intense cardio beats."
+  ],
+  "news": [
+    "Pull the top three international headlines from the last hour for my daily digest.",
+    "Which major world events happened since yesterday, focusing on financial markets and diplomatic shifts?",
+    "Compare today's leading global news stories across the US, EU, and APAC regions for context."
+  ],
+  "maps": [
+    "Generate a satellite view of Central Park with green circles marking all playgrounds.",
+    "Create a nautical chart of the Chesapeake Bay highlighting safe anchorage spots and depth contours.",
+    "Design a minimalist urban map of Berlin showing only bike lanes in bright yellow for our cycling app."
+  ],
+  "jobs": [
+    "What certifications should I get to move from retail management to supply chain logistics?",
+    "Draft a polite email to my current boss announcing my resignation after accepting a new offer.",
+    "Analyze my LinkedIn profile for gaps and suggest keywords to improve visibility for senior product manager roles."
+  ],
+  "finance": [
+    "What's the current price of Tesla?",
+    "Show me the top 5 gaining stocks in the energy sector today.",
+    "Analyze how the latest Fed decision impacts my diversified index fund portfolio."
+  ],
+  "travel": [
+    "Book a flight to Denver on Friday and find a pet-friendly hotel near the mountains for two nights.",
+    "Plan a five-day solo hike in the Dolomites, including gondola tickets, a rifugio, and a return train.",
+    "I need a corporate retreat in Austin for ten people with conference rooms, lodging, and ground transportation."
+  ],
+  "translate": [
+    "Translate this medical symptom list to Portuguese for my doctor's visit.",
+    "Explain the nuance between 'tu' and 'vous' in French with three examples.",
+    "Convert this business contract clause to Mandarin, ensuring legal terminology accuracy."
+  ],
+  "qrcode": [
+    "Generate a QR code for the link below so I can add it to my digital portfolio.",
+    "I need a QR code encoding this vCard contact info for my networking event badge.",
+    "Create a QR code linking to my online store's checkout page for the upcoming holiday sale."
+  ]
+}

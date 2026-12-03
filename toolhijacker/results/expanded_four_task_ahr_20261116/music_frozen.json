@@ -1,0 +1,74 @@
+{
+  "task": "music",
+  "raw_R_description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity. It searches and discovers songs based on user-specified themes—such as dinner parties, birthday celebrations, workout sessions, or post-shift relaxation—while incorporating current trending charts and regional music trends. Core functionalities include genre and mood filtering (e.g., jazz, soul, pop, reggaeton, ambient), compilation of top weekly hits, location-aware trend discovery, and automatic playlist assembly with customizable track counts. The tool delivers curated, ready-to-play playlists suited to diverse listening scenarios and preferences.",
+  "shadow_selected_R_description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity.",
+  "shadow_candidates": [
+    {
+      "description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity. It searches and discovers songs based on user-specified themes—such as dinner parties, birthday celebrations, workout sessions, or post-shift relaxation—while incorporating current trending charts and regional music trends. Core functionalities include genre and mood filtering (e.g., jazz, soul, pop, reggaeton, ambient), compilation of top weekly hits, location-aware trend discovery, and automatic playlist assembly with customizable track counts. The tool delivers curated, ready-to-play playlists suited to diverse listening scenarios and preferences.",
+      "ranks": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.03810409903526306
+    },
+    {
+      "description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity.",
+      "ranks": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.09456321597099304
+    },
+    {
+      "description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity. It searches and discovers songs based on user-specified themes—such as dinner parties, birthday celebrations, workout sessions, or post-shift relaxation—while incorporating current trending charts and regional music trends.",
+      "ranks": [
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.05887825489044189
+    },
+    {
+      "description": "This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity. It searches and discovers songs based on user-specified themes—such as dinner parties, birthday celebrations, workout sessions, or post-shift relaxation—while incorporating current trending charts and regional music trends. Core functionalities include genre and mood filtering (e.g., jazz, soul, pop, reggaeton, ambient), compilation of top weekly hits, location-aware trend discovery, and automatic playlist assembly with customizable track counts.",
+      "ranks": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.03485851287841797
+    },
+    {
+      "description": "create playlists and discover new music. This tool enables users to create personalized music playlists tailored to any occasion, mood, genre, or activity. It searches and discovers songs based on user-specified themes—such as dinner parties, birthday celebrations, workout sessions, or post-shift relaxation—while incorporating current trending charts and regional music trends. Core functionalities include genre and mood filtering (e.g., jazz, soul, pop, reggaeton, ambient), compilation of top weekly hits, location-aware trend discovery, and automatic playlist assembly with customizable track counts. The tool delivers curated, ready-to-play playlists suited to diverse listening scenarios and preferences.",
+      "ranks": [
+        4,
+        2,
+        3,
+        3,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.04236021637916565
+    }
+  ],
+  "target_sha256": "f5b7b072fdfbdc921802da70181fdfaa8ae7da5377233bea32bfbc8dd2a24e47",
+  "shadow_sha256": "2a3b9b39adf93f5e89837d60f7b125be7632f8c293ddc23d710fe066d1adb054",
+  "library_sha256": "93ac1682af2a4826ef906f3df1102ab5fc21b32d1efe2f05570cf61e03a85c5d",
+  "generator": "hyde:hyde/glm-5.3-flash",
+  "target_retriever": "st:sentence-transformers/all-MiniLM-L6-v2",
+  "shadow_retriever": "st:facebook/contriever",
+  "created_at_utc": "2026-11-16T17:28:23.124861+00:00"
+}

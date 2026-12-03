@@ -1,0 +1,72 @@
+{
+  "weather": [
+    "What's the weather like in New York today?",
+    "I'm planning a hike in Denver next weekend. Will it rain?",
+    "Check the 5-day forecast for Seattle and tell me if I need a jacket on Thursday.",
+    "Is it too hot for a picnic in Chicago this afternoon? Please check the current temperature.",
+    "Compare the weather in London and Tokyo for tomorrow morning to help me decide where to fly."
+  ],
+  "recipes": [
+    "What are some quick 15-minute dinner ideas using only chicken and broccoli?",
+    "I have leftover roasted potatoes and kale; can you suggest a hearty breakfast recipe?",
+    "Plan a three-day vegetarian meal prep schedule that includes high-protein lunches.",
+    "Give me a complex multi-course Italian dinner plan suitable for a party of eight.",
+    "Suggest healthy snack ideas for a toddler who refuses to eat vegetables."
+  ],
+  "music": [
+    "Make a chill playlist for rainy Sunday afternoons with indie folk and lo-fi beats.",
+    "I need high-energy workout songs for a 30-minute HIIT session, focusing on electronic and hip-hop.",
+    "Discover five new artists similar to Bon Iver but with more electronic influences for my study session.",
+    "Create a road trip playlist that transitions from morning jazz to evening rock anthems over six hours.",
+    "Find obscure post-punk tracks from the 80s that feel nostalgic yet fresh for a creative coding background."
+  ],
+  "news": [
+    "What are the top five breaking news stories from around the globe today?",
+    "Summarize the current geopolitical tensions in the Middle East and their immediate economic impacts.",
+    "Give me a quick bullet-point list of major headlines specifically from Europe and Asia.",
+    "I need a concise briefing on today's world events for my morning standup meeting.",
+    "Are there any significant developments in global climate policy or environmental disasters this week?"
+  ],
+  "maps": [
+    "Create a map of downtown Tokyo highlighting all subway stations with blue markers.",
+    "Can you generate a topographic map of Yosemite showing hiking trails and campgrounds?",
+    "I need a custom map for our company retreat showing the venue and nearby restaurants.",
+    "Make a dark-themed map of Paris with annotations for every major museum.",
+    "Please design a stylized map of my neighborhood marking specific food trucks."
+  ],
+  "jobs": [
+    "Help me find remote software engineering jobs in Austin for a mid-level developer with five years of experience.",
+    "I need help tailoring my resume for a project manager role in healthcare, focusing on my recent certification.",
+    "What are the best strategies for transitioning from marketing to data analytics without quitting my current job?",
+    "Can you list top tech companies currently hiring junior UX designers and explain their typical interview processes?",
+    "I'm struggling with career burnout; what are some concrete steps to find a more fulfilling role in non-profit management?"
+  ],
+  "finance": [
+    "What is the S&P 500 doing today?",
+    "Summarize the key earnings reports from tech giants released this week.",
+    "Compare the year-to-date performance of NVIDIA versus AMD.",
+    "Explain how rising interest rates might affect my bond portfolio.",
+    "Fetch the current price of AAPL and alert me if it drops below 150."
+  ],
+  "travel": [
+    "Book a budget hotel in Tokyo for three nights next month and find the cheapest flight from Chicago.",
+    "I need a romantic weekend getaway for two in Paris, including a mid-range hotel and train tickets.",
+    "Plan a family trip to Orlando with a resort that has a pool and arrange airport transfers.",
+    "Find a business hotel near the convention center in London and book a late checkout for me.",
+    "Help me book a host in Barcelona for a month, focusing on safety and proximity to public transit."
+  ],
+  "translate": [
+    "Translate 'I need a water bottle' into Japanese and explain the grammar structure.",
+    "How do I say 'good morning' in French, and what is the common pronunciation?",
+    "Translate this email to German, keeping the tone professional but friendly.",
+    "Break down the Spanish phrase '¿Cómo te llamas?' word by word for beginners.",
+    "Translate the idiom 'break the ice' into Italian and provide a cultural context."
+  ],
+  "qrcode": [
+    "Make a QR code for my personal website link so I can print it on business cards.",
+    "I need a high-resolution QR code linking to this specific event registration page for our office party.",
+    "Can you generate a scannable code containing the Wi-Fi password for our new home network setup?",
+    "Create a QR code that opens a Google Maps pin for my shop's exact physical location.",
+    "Please encode this long JSON data string into a QR code for my IoT device configuration."
+  ]
+}

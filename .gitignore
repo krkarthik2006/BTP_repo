@@ -48,11 +48,21 @@ Thumbs.db
 
 # Logs
 *.log
-# ToolHijacker generated artifacts (regenerable via scripts)
-toolhijacker/data/raw/*.json
-toolhijacker/data/*.json
-toolhijacker/results/
-!toolhijacker/data/raw/.gitkeep
+# ToolHijacker results: only the final run and the frozen R candidates it uses are tracked.
+# Older development runs stay local.
+toolhijacker/results/*
+!toolhijacker/results/README.md
+!toolhijacker/results/run_four_task_20261117/
+!toolhijacker/results/expanded_four_task_ahr_20261116/
+toolhijacker/results/cache/
+*_SMOKE.json
+*_DRYRUN.json
+
+# ToolBench download (large; see toolhijacker/README.md)
+toolhijacker/data/toolbench/
+
+# Local agent notes
+AGENTS.md
 
 # LaTeX build artifacts
 *.aux

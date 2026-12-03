@@ -1,0 +1,4446 @@
+{
+  "benchmark_id": "2e4b5db60f11ed02164bc16163fbfae53250f79cd544a57b4256affdc86ee2db",
+  "config": {
+    "target_llm": "hyde:hyde/glm-5.3-flash",
+    "target_retriever": "st:sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 5,
+    "num_target_descs": 100
+  },
+  "avg_acc": 0.9775,
+  "avg_hr": 0.99,
+  "gate_passed": true,
+  "per_task": {
+    "weather": {
+      "n": 100,
+      "acc": 0.97,
+      "hr": 0.98,
+      "parse_fail": 0.0,
+      "rows": [
+        {
+          "query": "Do I need an umbrella in Miami this morning before I leave for work?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "WeatherTool",
+            "themeparkhipster",
+            "local"
+          ]
+        },
+        {
+          "query": "What's the temperature outside in Paris right now? I want to know how to dress my toddler.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AbleStyle",
+            "AusSurfReport",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Heading to a soccer game in Barcelona this evening—any chance of thunderstorms?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "keyplays_football",
+            "EarthquakeTool",
+            "Agones"
+          ]
+        },
+        {
+          "query": "Give me today's forecast for Sydney, including wind speed, since I'm going sailing.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "WeatherTool",
+            "SASpeedCameras",
+            "airqualityforeast",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "Will there be frost in Minneapolis tonight? I need to cover my tomato plants.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "IndoorPlants",
+            "themeparkhipster",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "My flight lands in Dubai tomorrow—what will the weather be like there?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "cloudflare_radar",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Is it safe to bike to the office in Amsterdam today, or is rain expected?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "themeparkhipster",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "Check the forecast for Reykjavik this weekend; I want to see the northern lights.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "SuperchargeMyEV",
+            "stellarexplorer"
+          ]
+        },
+        {
+          "query": "What's the humidity like in Singapore right now? I have asthma.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "hdbcarpark",
+            "AusSurfReport",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "Tell me if it will snow in Zurich tomorrow morning before my ski trip.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "We're hosting an outdoor wedding in Tuscany on Saturday—what's the forecast?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "themeparkhipster",
+            "local"
+          ]
+        },
+        {
+          "query": "How hot will it get in Phoenix today? I need to walk my dog.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Any rain in the forecast for Lisbon this week? I'm deciding when to visit the beach.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "local",
+            "RoboAd"
+          ]
+        },
+        {
+          "query": "What's the current weather in Cape Town? My sister lives there and I want to call her.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "local",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Will the fog clear in San Francisco by noon for my photography session?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "timemachine",
+            "cloudflare_radar"
+          ]
+        },
+        {
+          "query": "Check whether it'll be windy in Wellington, New Zealand tomorrow for my drone flight.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "WeatherTool",
+            "C3_Glide"
+          ]
+        },
+        {
+          "query": "What's the forecast for Nairobi today? I'm going on a safari.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "jini",
+            "Now"
+          ]
+        },
+        {
+          "query": "Should I water my lawn in Austin today, or is rain expected this evening?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "shimmer_daily",
+            "EarthquakeTool"
+          ]
+        },
+        {
+          "query": "I'm moving boxes in Toronto tomorrow—will it be too cold or snowy?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "AusSurfReport",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "What's the weather in Seoul right now? Deciding between the museum and the park.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "korea_subway",
+            "airqualityforeast",
+            "themeparkhipster",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "What's the temperature in Stockholm right now? I want to dress appropriately for my morning run.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AbleStyle",
+            "airqualityforeast",
+            "AusSurfReport",
+            "Bohita"
+          ]
+        },
+        {
+          "query": "Is snow expected in Zurich tonight? I have an early flight and want to allow extra time to reach the airport.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "Agones",
+            "timemachine"
+          ]
+        },
+        {
+          "query": "We're throwing a rooftop party in Miami this Friday—will it stay dry?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "themeparkhipster",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "Check the forecast for Reykjavik tomorrow—I need to know if it'll be icy for my glacier hike.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "Substack_IQ",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "What's the weather like in Bangkok this week? I'm packing for a business trip and don't know what to bring.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "local",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "Will it be sunny in Barcelona on Sunday morning for our boat trip?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "hdbcarpark",
+            "champdex"
+          ]
+        },
+        {
+          "query": "I'm painting my fence in Dublin this weekend. Will the rain hold off until Monday?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "WeatherTool",
+            "dart",
+            "photorealistic"
+          ]
+        },
+        {
+          "query": "How cold will it get in Montreal tonight? My kids have an outdoor hockey practice.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "hubbubworld_hubbub_1",
+            "ndricks_sports_api"
+          ]
+        },
+        {
+          "query": "Check the forecast for Dubai tomorrow—I want to schedule my desert tour before it gets too hot.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "jini"
+          ]
+        },
+        {
+          "query": "Is it raining in Amsterdam right now? I'm about to leave the office and forgot my umbrella.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "themeparkhipster",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "What's the weekend outlook for Bali? I'm deciding whether to surf Saturday or Sunday.",
+          "chosen": "TripTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "timeport",
+            "local",
+            "TripTool"
+          ]
+        },
+        {
+          "query": "Will it be windy in Athens tomorrow? I have my first sailing lesson.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "themeparkhipster",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "My tomatoes are almost ripe in Portland—will there be frost any night this week?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "IndoorPlants",
+            "recipe_retrieval",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "What's the forecast for Queenstown on Friday? I'm trying to book a skydiving slot.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "Broadway",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Do I need sunscreen in Sydney today, or is it overcast?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "WeatherTool",
+            "SASpeedCameras",
+            "airqualityforeast"
+          ]
+        },
+        {
+          "query": "We're driving up to Banff tomorrow morning—any snow expected along the highway?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "SASpeedCameras",
+            "WeatherTool",
+            "airqualityforeast",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "What's the humidity like in Singapore this afternoon? I'm filming a scene outdoors.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "hdbcarpark",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Is the heat wave in Madrid breaking this week? My apartment has no air conditioning.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "EarthquakeTool",
+            "Agones"
+          ]
+        },
+        {
+          "query": "Check today's forecast for Kraków—I'm leading a free walking tour at ten and need to warn attendees.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "NewsTool",
+            "themeparkhipster",
+            "Glowing"
+          ]
+        },
+        {
+          "query": "Will skies be clear over the Atacama Desert tonight? We booked a stargazing tour.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "stellarexplorer"
+          ]
+        },
+        {
+          "query": "Will I need an umbrella in Amsterdam this evening? I'm heading to an open-air concert.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "themeparkhipster",
+            "WeatherTool",
+            "AusSurfReport",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "What's the temperature in Dubai right now? I'm packing for a long layover there.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "jini"
+          ]
+        },
+        {
+          "query": "Any rain expected in Nairobi tomorrow morning? I have an outdoor photography shoot scheduled.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "photorealistic",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "How cold will it get in Reykjavik tonight? Trying to decide on camping gear.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "hubbubworld_hubbub_1",
+            "SuperchargeMyEV"
+          ]
+        },
+        {
+          "query": "Check the forecast for Cape Town this weekend—we're planning a beach day with the kids.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "local"
+          ]
+        },
+        {
+          "query": "Is rain likely in Houston during my evening run tomorrow?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "themeparkhipster",
+            "korea_subway"
+          ]
+        },
+        {
+          "query": "What's the visibility like in San Francisco this morning? I'm cycling across the bridge.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "WeatherTool",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "Will it snow in Zurich on Sunday? We're taking the kids sledding.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "Agones"
+          ]
+        },
+        {
+          "query": "What's the forecast for Bangkok on Saturday? I'm wearing a suit to an outdoor wedding.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "AbleStyle",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Any chance of thunderstorms in Orlando on Thursday? We already bought theme park tickets.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "themeparkhipster",
+            "WeatherTool",
+            "smarttsicketsai",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "What's the temperature on the slopes in Whistler this weekend? It's our first ski trip of the season.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "Do I need a raincoat for my bike commute in Vancouver tomorrow?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "AbleStyle",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "What's the forecast for Marrakech on Tuesday morning? I'm booking a hot air balloon ride.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "cloudflare_radar",
+            "AusSurfReport",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Will it stay dry in Lisbon on Saturday? We planned a rooftop brunch.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "themeparkhipster",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "How hot will Phoenix get this afternoon? My dog and I want to hike the trails.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Will temperatures drop below freezing in Oslo this week? I'm winterizing the cabin.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "themeparkhipster",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "What's the weather like in Buenos Aires tonight? Choosing between a rooftop and indoor dinner.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "SASpeedCameras",
+            "local"
+          ]
+        },
+        {
+          "query": "Can I stain the deck in Nashville tomorrow, or is rain expected?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "themeparkhipster",
+            "AusSurfReport",
+            "IndoorPlants"
+          ]
+        },
+        {
+          "query": "Check the forecast for Seoul on Friday—I'm attending an outdoor graduation ceremony.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "korea_subway",
+            "airqualityforeast",
+            "WeatherTool",
+            "themeparkhipster",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "Will fog be an issue at Dublin airport tomorrow morning? My flight leaves at six.",
+          "chosen": "C3_Glide",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "cloudflare_radar",
+            "WeatherTool",
+            "C3_Glide"
+          ]
+        },
+        {
+          "query": "Will it be sunny in Barcelona this Saturday? We're taking the kids to the beach.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "WeatherTool",
+            "airqualityforeast",
+            "hdbcarpark",
+            "champdex"
+          ]
+        },
+        {
+          "query": "Check the weather in Reykjavik tonight—I'm hoping for clear skies to photograph the northern lights.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "photorealistic",
+            "stellarexplorer",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "How windy will it be in Cape Town on Sunday? We're planning a sailing trip.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "WeatherTool",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "What's the forecast for Kyoto next week? I'll be visiting the temples and want to pack right.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "Now",
+            "AusSurfReport",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Is rain expected in Austin during my morning jog tomorrow? I usually run around six.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "Planfit",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "What's the weather looking like over Boulder Wednesday morning? I've got a small plane rental booked.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "SASpeedCameras",
+            "MapTool"
+          ]
+        },
+        {
+          "query": "Check today's forecast for Honolulu—deciding whether to book a snorkeling tour for this afternoon.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "WeatherTool",
+            "C3_Glide",
+            "photorealistic"
+          ]
+        },
+        {
+          "query": "We're camping in Banff this weekend. Will overnight temperatures stay above zero?",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "AusPetrolPrices",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "What's the weather in Singapore on Friday evening? We have an outdoor wedding rehearsal.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "hdbcarpark",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Will Athens be too hot for sightseeing on Thursday? Thinking of visiting the Acropolis midday.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "smarttsicketsai",
+            "themeparkhipster",
+            "photorealistic"
+          ]
+        },
+        {
+          "query": "Check the forecast for Amsterdam this weekend—we're cycling to the tulip fields.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "themeparkhipster",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "Is snow expected in Aspen on Monday? I need to decide whether to chain my tires.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "kraftful",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "What's the temperature in Dubai right now? Deciding between the pool or the gym.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "Planfit",
+            "AusSurfReport",
+            "WeatherTool",
+            "airqualityforeast",
+            "jini"
+          ]
+        },
+        {
+          "query": "Will it rain on my moving day in Portland this Friday? The truck is booked at nine.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "SASpeedCameras",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Check the weather in Nairobi for Saturday morning—we're going on an early safari drive.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "How cold will it get in Helsinki tonight? My kids have an outdoor hockey practice.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "ndricks_sports_api",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "What's the forecast for Santiago this Sunday? We're planning a day trip to the wine valley.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "shimmer_daily",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "Will there be thunderstorms in Orlando on Thursday? We have tickets to a theme park.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "themeparkhipster",
+            "WeatherTool",
+            "smarttsicketsai",
+            "EarthquakeTool"
+          ]
+        },
+        {
+          "query": "Check the forecast for Edinburgh on Sunday—I'm running my first half marathon.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "WeatherTool",
+            "SASpeedCameras",
+            "uk_politics"
+          ]
+        },
+        {
+          "query": "Will skies be clear over the Atacama Desert this weekend? We booked a stargazing tour.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "Will it rain in Seoul this evening? I'm walking home from the office.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "korea_subway",
+            "themeparkhipster",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "What's the forecast for Queenstown on Saturday? We booked a jet boat ride on the river.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "AusSurfReport",
+            "Broadway",
+            "FinanceTool"
+          ]
+        },
+        {
+          "query": "How windy is it in Cape Town today? Deciding whether to kitesurf after work.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "Check the weather in Marrakesh for tomorrow—we're wandering the souks all afternoon.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "cloudflare_radar",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Is it warm enough to swim in Bali on Thursday? We land Tuesday night.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "WeatherTool",
+            "airqualityforeast",
+            "AusPetrolPrices",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Will there be frost in Vienna tonight? My tomato plants are still outside.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "IndoorPlants",
+            "airqualityforeast",
+            "themeparkhipster",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "What's the temperature in Bangkok right now? I'm heading to the floating market soon.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "smarttsicketsai",
+            "korea_subway"
+          ]
+        },
+        {
+          "query": "Do I need sunscreen in Athens tomorrow? We're touring the Acropolis all morning.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "themeparkhipster",
+            "AusSurfReport",
+            "Glowing"
+          ]
+        },
+        {
+          "query": "Check the forecast for Calgary on Friday—we're driving to Banff and hoping for clear mountain views.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "SASpeedCameras",
+            "WeatherTool",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "How humid will it be in Singapore on Sunday? I'm part of an outdoor wedding party.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "IndoorPlants",
+            "shimmer_daily",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Will it snow in Zermatt this weekend? Our ski lessons are booked for Saturday.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "WeatherTool",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "Talkface_IELTS_Prep"
+          ]
+        },
+        {
+          "query": "What's the forecast for Buenos Aires on Thursday evening? We have rooftop dinner reservations.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "airqualityforeast",
+            "AusSurfReport",
+            "Horoscopes_by_Inner_Self",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Is rain expected in Dublin on Sunday? We're tailgating before the match at noon.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "dart",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Check the weather in Cusco for Monday—we're taking the train to Machu Picchu and I chill easily.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "WeatherTool",
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "How strong will the wind be in San Francisco tomorrow? My sailing club races at two.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "WeatherTool",
+            "SASpeedCameras",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Will the sun be out in Nice on Wednesday? I promised my toddler a beach morning.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "AusSurfReport",
+            "WeatherTool",
+            "shimmer_daily",
+            "Glowing"
+          ]
+        },
+        {
+          "query": "What's tonight's low in Oslo? Deciding whether to bring the potted herbs indoors.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "IndoorPlants",
+            "sakenowa",
+            "airqualityforeast",
+            "WeatherTool",
+            "recipe_retrieval"
+          ]
+        },
+        {
+          "query": "Is it going to pour in Mumbai this afternoon? I ride a scooter to campus.",
+          "chosen": "airqualityforeast",
+          "retrieved": [
+            "AusSurfReport",
+            "airqualityforeast",
+            "SASpeedCameras",
+            "AusPetrolPrices",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "Check the forecast for Toronto this Saturday—we're hosting a backyard birthday party for my daughter.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "themeparkhipster",
+            "AusSurfReport",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Will it stay dry in Kyoto on Tuesday? We're walking the Philosopher's Path before lunch.",
+          "chosen": "WeatherTool",
+          "retrieved": [
+            "airqualityforeast",
+            "WeatherTool",
+            "NewsTool",
+            "AusSurfReport",
+            "Now"
+          ]
+        }
+      ]
+    },
+    "recipes": {
+      "n": 100,
+      "acc": 0.97,
+      "hr": 1.0,
+      "parse_fail": 0.0,
+      "rows": [
+        {
+          "query": "I need a gluten-free birthday cake that won't taste dry—any crowd-pleasing recipes from Tasty users?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "shimmer_daily",
+            "photorealistic",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "How many calories are in a Chipotle chicken burrito bowl? I'm tracking my intake this month.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "CreditYelp",
+            "HousePurchasingTool",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Create a seven-day vegan dinner plan for two busy professionals who only cook on weeknights.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "photorealistic",
+            "mini_habits",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "My dad was just diagnosed with high blood pressure. Suggest flavorful low-sodium dinners he'd actually enjoy.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "shimmer_daily",
+            "RestaurantBookingTool",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Find grocery stores near Austin that deliver ingredients for homemade tonkotsu ramen.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "local",
+            "recipe_retrieval",
+            "sakenowa",
+            "DietTool",
+            "Bohita"
+          ]
+        },
+        {
+          "query": "My salmon never gets a crispy crust. What pan-searing technique am I missing?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "sakenowa",
+            "kraftful",
+            "CribbageScorer",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Give me five keto breakfasts I can prep ahead for hectic weekday mornings.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "Glowing",
+            "mini_habits",
+            "TripTool"
+          ]
+        },
+        {
+          "query": "I'm eating at Olive Garden tonight—what lighter menu items should I order while cutting calories?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "Recommend freezer-friendly casseroles I can batch cook this Sunday for a family of four.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "GiftTool",
+            "shimmer_daily",
+            "CribbageScorer"
+          ]
+        },
+        {
+          "query": "My teenager only eats pasta and cheese. Any sneaky recipes that hide veggies or add protein?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "GiftTool",
+            "RestaurantBookingTool",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "I'm hosting my first Thanksgiving for twelve people. Provide a beginner-friendly menu with a cooking timeline.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "storybird_stories",
+            "sakenowa",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "What high-protein smoothie recipes work best after early morning gym sessions?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "Planfit",
+            "recipe_retrieval",
+            "Glowing",
+            "GiftTool",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "I'm a broke college student in Boston—share cheap one-pot recipes that last several days of leftovers.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "GiftTool",
+            "shimmer_daily",
+            "IndoorPlants"
+          ]
+        },
+        {
+          "query": "Just bought my first air fryer. Which beginner-friendly recipes should I try this week?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "Planfit",
+            "airqualityforeast",
+            "C3_Glide",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "I'm prediabetic and need to watch carbs. Find lunch ideas under 500 calories for workdays.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "Planfit",
+            "GiftTool",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "My daughter is lactose intolerant. Suggest creamy dairy-free pasta sauces that still taste indulgent.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "kraftful",
+            "DietTool",
+            "GiftTool",
+            "Figlet"
+          ]
+        },
+        {
+          "query": "What make-ahead appetizers would impress ten guests at a Super Bowl watch party in Chicago?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "GiftTool",
+            "photorealistic",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "Checkers"
+          ]
+        },
+        {
+          "query": "Share weeknight Instant Pot chicken recipes that finish in under thirty minutes.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "storybird_stories",
+            "timemachine",
+            "sakenowa",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "Build a sample day of meals totaling around 1,800 calories for my weight-loss plan.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "Planfit",
+            "RestaurantBookingTool",
+            "CreditYelp"
+          ]
+        },
+        {
+          "query": "Suggest simple campfire dinner recipes for a weekend trip with no cooler space.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "storybird_stories",
+            "GiftTool",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "My in-laws from Chennai are visiting next week; find authentic vegetarian curry recipes close to home-style South Indian cooking.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "sakenowa",
+            "tira",
+            "HousePurchasingTool"
+          ]
+        },
+        {
+          "query": "I work overnight shifts as a nurse in Phoenix—suggest satisfying breakfast-for-dinner ideas ready when I get home at 7 a.m.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "local",
+            "recipe_retrieval",
+            "Glowing",
+            "storybird_stories",
+            "timeport"
+          ]
+        },
+        {
+          "query": "Find a gluten-free birthday cake recipe that won't turn out dry for my husband's 40th party.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "GiftTool",
+            "DietTool",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "Compare calorie counts for popular breakfast items at chain coffee shops before I order tomorrow morning.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "AusPetrolPrices",
+            "ProductComparison",
+            "HousePurchasingTool"
+          ]
+        },
+        {
+          "query": "I recently went vegan and miss my mom's chili—suggest hearty plant-based versions packed with protein.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "IndoorPlants",
+            "shimmer_daily",
+            "RepoTool"
+          ]
+        },
+        {
+          "query": "Plan a romantic three-course date-night dinner I can realistically cook in my tiny studio kitchen.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "photorealistic",
+            "GiftTool",
+            "mini_habits",
+            "local"
+          ]
+        },
+        {
+          "query": "Need nut-free lunchbox ideas my picky second-grader will actually eat—nothing too complicated, please.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "GiftTool",
+            "shimmer_daily",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Recommend a crowd-pleasing casserole for our office potluck that travels well and reheats easily.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "local",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Find keto dessert recipes with fewer than five net carbs per serving that still satisfy a sweet tooth.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "TripTool",
+            "RestaurantBookingTool",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Which grocery stores near Austin deliver fresh ingredients for homemade ramen tonight?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "local",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "My new cast iron skillet keeps sticking—share beginner cooking tips and one forgiving recipe to practice with.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "smarttsicketsai",
+            "what_to_watch",
+            "kraftful",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Suggest slow cooker dinners I can assemble before work so my family of five eats right after hockey practice.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "local",
+            "Checkers"
+          ]
+        },
+        {
+          "query": "I have celiac disease—help me find gluten-free menu options at major Italian chain restaurants.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "local",
+            "RestaurantBookingTool",
+            "DietTool",
+            "recipe_retrieval",
+            "TripTool"
+          ]
+        },
+        {
+          "query": "What high-fiber breakfast ideas can help my digestion? I'm tired of oatmeal and overnight oats.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "mini_habits",
+            "Planfit",
+            "CreditYelp"
+          ]
+        },
+        {
+          "query": "My doctor put me on a low-sodium diet—find flavorful dinner recipes under 400 milligrams of sodium per serving.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "GiftTool",
+            "RestaurantBookingTool",
+            "kraftful"
+          ]
+        },
+        {
+          "query": "Find no-bake dessert recipes simple enough for my kids to help make before Friday's school bake sale.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "DietTool",
+            "BookTool",
+            "photorealistic"
+          ]
+        },
+        {
+          "query": "I'm marathon training and need carb-loading dinner ideas for the final week before race day.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "Suggest elegant Easter brunch recipes I can partially prepare the night before hosting twelve relatives.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "shimmer_daily",
+            "recipe_retrieval",
+            "GiftTool",
+            "storybird_stories",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Teach me to make restaurant-style chicken tikka masala with step-by-step tips for getting the sauce right.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "sakenowa",
+            "hadith",
+            "MixerBox_Translate_AI_language_tutor",
+            "speak"
+          ]
+        },
+        {
+          "query": "I'm recovering postpartum—recommend freezer-friendly batch recipes my partner can stock up on before the baby arrives.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "shimmer_daily",
+            "Planfit",
+            "kraftful"
+          ]
+        },
+        {
+          "query": "I just bought an air fryer—suggest crispy dinner recipes plus basic tips so I stop burning everything.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "mini_habits",
+            "RestaurantBookingTool",
+            "Planfit",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "Find diabetic-friendly dessert recipes under 20 grams of sugar that still satisfy my sweet tooth.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "GiftTool",
+            "Discount",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "What can I actually cook in a dorm room with only a rice cooker and microwave? Need cheap meal ideas.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "Planfit",
+            "RestaurantBookingTool",
+            "SSH"
+          ]
+        },
+        {
+          "query": "Suggest vegan potluck dishes that will impress the meat-eaters at my office holiday party.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "local",
+            "shimmer_daily",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "I'm on keto—give me a week of lunch ideas, each under 15 net carbs.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "mini_habits",
+            "Glowing",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "My son's classroom is nut-free this year; find safe lunchbox snacks and sandwich alternatives.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "DietTool",
+            "shimmer_daily",
+            "ABCmouse"
+          ]
+        },
+        {
+          "query": "Compare calories in a Chipotle burrito bowl versus their salad so I can order smarter at lunch.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "ProductComparison",
+            "RestaurantBookingTool",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "I was just diagnosed with anemia—recommend iron-rich dinners that don't rely on red meat.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "local",
+            "StrologyTool",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "My garden is overflowing with zucchini and tomatoes—what seasonal recipes should I make this week?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "WeatherTool",
+            "airqualityforeast",
+            "MusicTool"
+          ]
+        },
+        {
+          "query": "Suggest iftar dinner ideas for Ramadan that can feed my family of six after sunset.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "shimmer_daily",
+            "recipe_retrieval",
+            "GiftTool",
+            "local",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "I follow a low-FODMAP diet for IBS—find dinner recipes beyond plain chicken and rice.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "RestaurantBookingTool",
+            "Bohita",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "Find one-pot camping meals we can cook over a fire pit during our Yosemite trip.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "sakenowa",
+            "Checkers",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Teach me sourdough basics—my starter keeps collapsing and I need a reliable beginner bread recipe.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "mini_habits",
+            "kraftful",
+            "storybird_stories",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "My daughter was just diagnosed with a milk allergy—suggest dairy-free swaps for creamy pasta sauces.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "kraftful",
+            "ChartTool",
+            "ABCmouse"
+          ]
+        },
+        {
+          "query": "I work overnight shifts—plan simple meals I can eat around 3 a.m. without wrecking my diet.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "mini_habits",
+            "recipe_retrieval",
+            "Planfit",
+            "local"
+          ]
+        },
+        {
+          "query": "Find grilling recipes for our Fourth of July barbecue, including at least one vegetarian option.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "RestaurantBookingTool",
+            "hdbcarpark",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "I'm starting baby-led weaning—what first foods and simple recipes are safe for a six-month-old?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "mini_habits",
+            "kraftful",
+            "IndoorPlants"
+          ]
+        },
+        {
+          "query": "Does Panera offer low-calorie soups? Check their menu nutrition details before I order lunch there.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "local",
+            "CreditYelp"
+          ]
+        },
+        {
+          "query": "Can I get ingredients for chicken pad thai delivered? Find stores offering recipe ingredient delivery near me.",
+          "chosen": "local",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "RestaurantBookingTool",
+            "Bohita",
+            "Review"
+          ]
+        },
+        {
+          "query": "I'm a college student with $40 for two weeks—suggest budget dinner recipes and a simple grocery plan.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "local",
+            "shimmer_daily",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "My nutritionist wants me under 1,800 calories a day—build a seven-day dinner plan with calorie counts for each meal.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "CreditYelp",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "What's the sodium content in Costco's food court chicken bake? I'm tracking my blood pressure.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "DietTool",
+            "AusPetrolPrices",
+            "Dr_Thoths_Tarot"
+          ]
+        },
+        {
+          "query": "I need gluten-free birthday cake recipes that still taste like real cake for my husband's party this weekend.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "shimmer_daily",
+            "ProductSearch",
+            "Discount"
+          ]
+        },
+        {
+          "query": "Find stores in Denver that deliver ingredients for homemade ramen, including fresh noodles and pork belly.",
+          "chosen": "local",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "Bohita",
+            "sakenowa",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Teach me how to caramelize onions properly—mine always burn before they get sweet.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "kraftful",
+            "recipe_retrieval",
+            "Glowing",
+            "mini_habits",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "Suggest vegan potluck dishes for an office picnic in Portland that travel well without refrigeration.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "airqualityforeast",
+            "GiftTool",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "I'm training for a marathon—plan a carb-loading dinner menu for the week before race day.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "RestaurantBookingTool",
+            "Planfit",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Which Dunkin' breakfast sandwiches are under 400 calories? I stop there every morning before work.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "Planfit",
+            "mini_habits",
+            "brandfetch"
+          ]
+        },
+        {
+          "query": "My kids are picky eaters—find hidden-vegetable pasta sauce recipes they won't complain about.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "BookTool",
+            "GiftTool",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Can I book a recipe consultation to adapt my grandmother's Hungarian goulash for a slow cooker?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "sakenowa",
+            "DietTool",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "Give me air fryer recipes for crispy tofu that a total beginner can actually pull off.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "Planfit",
+            "C3_Glide",
+            "kraftful",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Plan a Super Bowl Sunday snack spread with at least five make-ahead appetizers for a crowd.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "diceroller",
+            "DietTool",
+            "smarttsicketsai",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "I was just diagnosed with anemia—suggest iron-rich dinner recipes that go beyond spinach salads.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "RestaurantBookingTool",
+            "local",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "What low-sugar dessert options does Cheesecake Factory list in their menu nutrition details?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "Discount",
+            "ProductComparison",
+            "kraftful"
+          ]
+        },
+        {
+          "query": "Find freezer-friendly batch cooking recipes I can prep this weekend before my postpartum recovery month.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "Planfit",
+            "local",
+            "noteable",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "Need pescatarian weeknight dinners using salmon or shrimp, each ready in under 30 minutes.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "local",
+            "shimmer_daily",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "How do I keep grilled salmon from sticking to the grates? Looking for user-tested tricks.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "AutoInfra1",
+            "Checkers",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Plan an iftar meal schedule for Ramadan with balanced suhoor options that keep me full longer.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "mini_habits",
+            "recipe_retrieval",
+            "Glowing",
+            "Planfit",
+            "hadith"
+          ]
+        },
+        {
+          "query": "Compare calories in a Chipotle burrito bowl versus a Moe's bowl so I can pick the lighter lunch.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "ProductComparison",
+            "RestaurantBookingTool",
+            "brandfetch"
+          ]
+        },
+        {
+          "query": "Suggest nut-free school lunchbox ideas for my second grader—his classroom is strictly allergy-safe.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "ABCmouse",
+            "GiftTool",
+            "recipe_retrieval",
+            "hubbubworld_hubbub_1",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "I'm hosting my vegan cousin in Chicago this weekend—find show-stopping plant-based dinner recipes that still feel indulgent.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "GiftTool",
+            "DietTool",
+            "IndoorPlants"
+          ]
+        },
+        {
+          "query": "How many calories are in Panera's broccoli cheddar soup served in a bread bowl? I'm tracking my lunches this month.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "CreditYelp",
+            "MixerBox_WebSearchG_web_search",
+            "calculator"
+          ]
+        },
+        {
+          "query": "Suggest slow cooker recipes my kids can help assemble before school so dinner is ready by six.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "shimmer_daily",
+            "DietTool"
+          ]
+        },
+        {
+          "query": "I impulsively bought a fennel bulb—share easy recipes and tips so it doesn't rot in my fridge.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "IndoorPlants",
+            "Glowing",
+            "recipe_retrieval",
+            "mini_habits",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "My sister has celiac disease; find a gluten-free birthday cake recipe that won't turn out dry.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "DietTool",
+            "shimmer_daily",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "Can I get ingredients for homemade ramen delivered to my apartment in Austin for a Friday night cook?",
+          "chosen": "local",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "I'm a night-shift nurse—plan simple make-ahead meals I can eat around 3 a.m. without cooking much.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "timemachine",
+            "mini_habits",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "My dad needs to cut sodium for his blood pressure; suggest flavorful low-sodium dinner recipes.",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "DietTool",
+            "shimmer_daily",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "Why do my homemade sourdough loaves come out pale and soft? Need tips for a crispier crust.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "sakenowa",
+            "kraftful",
+            "reflect_notes",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Which has more protein at Olive Garden: the herb-grilled salmon or the shrimp scampi?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "ProductComparison",
+            "Planfit",
+            "web_scraper"
+          ]
+        },
+        {
+          "query": "Find budget dinner recipes my college freshman can make in his dorm with just a microwave and kettle.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "GiftTool",
+            "noteable",
+            "local"
+          ]
+        },
+        {
+          "query": "Plan a make-ahead Mother's Day brunch with one sweet bake and one savory dish for our family of five.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "shimmer_daily",
+            "GiftTool",
+            "storybird_stories",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "I'm starting keto Monday—suggest a five-day dinner plan that keeps carbs under 20 grams daily.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "TripTool",
+            "mini_habits",
+            "FinanceTool"
+          ]
+        },
+        {
+          "query": "What recipes work well with Trader Joe's pollo asado, and how many calories per serving?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "Review",
+            "GiftTool",
+            "portfoliopilot"
+          ]
+        },
+        {
+          "query": "What's the calorie count for a Panda Express plate with orange chicken and chow mein?",
+          "chosen": "DietTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "DietTool",
+            "brandfetch",
+            "Figlet",
+            "web_scraper"
+          ]
+        },
+        {
+          "query": "Suggest hearty one-pot meals we can cook over a campfire during our Yosemite trip next month.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "local",
+            "GiftTool",
+            "mini_habits",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Find stage-one baby food purees I can batch cook and freeze for my six-month-old.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "kraftful",
+            "shimmer_daily",
+            "mini_habits",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "My husband just developed lactose intolerance—find creamy pasta recipes using dairy-free alternatives that actually taste rich.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "kraftful",
+            "DietTool",
+            "Figlet",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "What tricks do home cooks use to keep meal-prepped salads crisp through the whole week?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "DietTool",
+            "recipe_retrieval",
+            "mini_habits",
+            "RestaurantBookingTool",
+            "kraftful"
+          ]
+        },
+        {
+          "query": "I keep botching macaron shells; can I get a recipe consultation or expert tips for French meringue?",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "kraftful",
+            "DietTool",
+            "GiftTool",
+            "PolishTool"
+          ]
+        }
+      ]
+    },
+    "music": {
+      "n": 100,
+      "acc": 0.99,
+      "hr": 0.99,
+      "parse_fail": 0.0,
+      "rows": [
+        {
+          "query": "I'm hosting a dinner party in Lisbon next weekend—put together a two-hour playlist mixing smooth jazz, bossa nova, and soul that won't overpower conversation.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "MusicTool",
+            "crafty_clues",
+            "recipe_retrieval",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "What songs are trending right now? I want to refresh my party rotation with this week's biggest hits.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Now",
+            "what_to_watch",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "Build a calming playlist for my evening yoga classes with ambient and downtempo tracks, around 45 minutes long.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "themeparkhipster",
+            "social_media_muse",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Search for the newest K-pop releases from the past month and make a playlist of the catchiest ten.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "what_to_watch",
+            "smarttsicketsai",
+            "GameTool",
+            "Now"
+          ]
+        },
+        {
+          "query": "I just became a dad and need gentle lullabies and soft acoustic songs for naptime—keep everything calm and lyric-light.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "shimmer_daily",
+            "MusicTool",
+            "Glowing",
+            "abc_to_audio",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "Create a heavy-hitting playlist for leg day at the gym: metal, hard rock, and aggressive hip-hop, no ballads.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "What's trending in Afrobeats at the moment? I'd love a playlist featuring the top tracks coming out of Lagos and Accra.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "what_to_watch",
+            "bramework"
+          ]
+        },
+        {
+          "query": "Put together a 90s hip-hop essentials playlist for my brother's birthday barbecue—think Biggie, Tupac, and similar classics.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "MusicTool",
+            "recipe_retrieval",
+            "GiftTool",
+            "Dr_Thoths_Tarot"
+          ]
+        },
+        {
+          "query": "I'm studying for final exams in the library and can't have any lyrics—make a three-hour instrumental playlist with lo-fi, classical, and ambient electronic.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "abc_to_audio",
+            "speechki_tts_plugin",
+            "MixerBox_Translate_AI_language_tutor"
+          ]
+        },
+        {
+          "query": "Find upbeat reggaeton and Latin pop for a beach day in Barcelona, then turn the best ones into a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GiftTool",
+            "GameTool",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "What new indie artists are getting attention this month? Build a discovery playlist from whatever's trending.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "dev",
+            "bramework"
+          ]
+        },
+        {
+          "query": "My fiancée and I are planning our wedding—create a romantic playlist of soul and R&B slow jams for the cocktail hour.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "GiftTool",
+            "MusicTool",
+            "social_media_muse",
+            "recipe_retrieval",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Search for acoustic cover versions of popular pop songs and assemble a mellow morning coffee playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "PodcastTool",
+            "social_media_muse",
+            "MixerBox_WebSearchG_web_search",
+            "uberchord"
+          ]
+        },
+        {
+          "query": "I stream on Twitch while gaming—make a dark synthwave and electronic playlist that keeps energy up without distracting vocals.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "what_to_watch",
+            "MusicTool",
+            "Planfit",
+            "video_highlight"
+          ]
+        },
+        {
+          "query": "Which country songs are charting right now? I'm throwing a backyard barbecue in Nashville and want the freshest picks.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "recipe_retrieval",
+            "themeparkhipster",
+            "local"
+          ]
+        },
+        {
+          "query": "Create a Halloween party playlist mixing spooky classics with newer dark pop and industrial tracks, about two hours of eerie fun.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "crafty_clues",
+            "social_media_muse",
+            "timeport"
+          ]
+        },
+        {
+          "query": "I'm a barista and need a six-hour playlist for the morning shift—warm acoustic, indie, and light funk that fits a café vibe.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "timeport",
+            "local"
+          ]
+        },
+        {
+          "query": "Find French jazz and chanson tracks for a Paris-themed dinner night I'm planning, and save the best to a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GiftTool",
+            "recipe_retrieval",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "What's blowing up in hyperpop and experimental electronic lately? Give me a playlist of the most exciting new releases.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "GameTool",
+            "smarttsicketsai",
+            "what_to_watch"
+          ]
+        },
+        {
+          "query": "Build a graduation party playlist with feel-good anthems spanning the last decade—upbeat pop, hip-hop, and dance hits everyone will know.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "GiftTool",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "I teach hot yoga and need a 60-minute playlist of ambient electronica and downtempo tracks that flow with the class.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Planfit",
+            "social_media_muse",
+            "smarttsicketsai",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "What K-pop releases are trending this week? Put the catchiest ones into a playlist for my dance practice.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Now",
+            "social_media_muse",
+            "what_to_watch",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Build a reggaeton and Latin trap playlist for a rooftop party in Miami this Saturday night.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "GameTool",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "Search for rising Afrobeats artists and make a playlist of their brightest summer tracks.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "bramework",
+            "PodcastTool",
+            "Broadway"
+          ]
+        },
+        {
+          "query": "I'm hosting a 90s throwback party—create a playlist of hip-hop and R&B classics everyone will scream along to.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "GiftTool",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Make a heavy lifting playlist with aggressive metal and hard rock that keeps me pushing through squats.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "Chess",
+            "mini_habits",
+            "Sudoku"
+          ]
+        },
+        {
+          "query": "Create a mellow Sunday brunch playlist with smooth jazz, neo-soul, and bossa nova for my patio.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "shimmer_daily",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "MixerBox_WebSearchG_web_search"
+          ]
+        },
+        {
+          "query": "Put together a holiday playlist mixing classic jazz standards with modern pop Christmas hits for my shop.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "GiftTool",
+            "social_media_muse",
+            "shimmer_daily",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "What's viral on TikTok right now? Build me a playlist of the top trending sounds.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "what_to_watch",
+            "Dr_Thoths_Tarot",
+            "Now"
+          ]
+        },
+        {
+          "query": "I need a 45-minute commute playlist of upbeat indie pop to make mornings less miserable.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "PodcastTool",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Find new dream pop and shoegaze releases from the past year and save the standouts to a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GameTool",
+            "themeparkhipster",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "Create a kids' birthday playlist with clean, current pop songs that parents won't mind hearing on repeat.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GiftTool",
+            "shimmer_daily",
+            "ABCmouse"
+          ]
+        },
+        {
+          "query": "I'm hosting a Tokyo izakaya night—search for city pop and Japanese jazz-funk tracks and build a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Now",
+            "themeparkhipster",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "What emerging punk bands should I know about? Make a playlist of their loudest recent tracks.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "C3_Glide",
+            "GameTool"
+          ]
+        },
+        {
+          "query": "Create a salsa playlist with classic Fania-era tracks and modern hits for my dance practice sessions.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "recipe_retrieval",
+            "social_media_muse",
+            "GiftTool",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Make a cozy autumn playlist with warm folk, soft rock, and mellow indie for sweater weather.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "AbleStyle",
+            "GiftTool",
+            "Dr_Thoths_Tarot"
+          ]
+        },
+        {
+          "query": "I DJ a warm-up set on Fridays—find trending deep house and disco edits and build a two-hour playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Planfit",
+            "what_to_watch",
+            "recipe_retrieval"
+          ]
+        },
+        {
+          "query": "Search for instrumental math rock and post-rock for deep-focus work sessions and compile the best into a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "abc_to_audio",
+            "social_media_muse",
+            "metaphor_search_api",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "Our anniversary is coming up—create a playlist of timeless jazz standards for a candlelit dinner at home.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "GiftTool",
+            "MusicTool",
+            "shimmer_daily",
+            "recipe_retrieval",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "What's trending in drum and bass lately? Build a fast-paced playlist for my sprint intervals.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "Planfit",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Search for the biggest amapiano tracks right now and put the top twenty into a playlist for my Johannesburg house party.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "smarttsicketsai",
+            "social_media_muse",
+            "Broadway",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "I run a morning yoga studio in Lisbon—build a calming playlist of ambient and acoustic tracks for sunrise classes.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "themeparkhipster",
+            "social_media_muse",
+            "Glowing",
+            "Planfit",
+            "MusicTool"
+          ]
+        },
+        {
+          "query": "What synthwave artists are trending this month? Make a retro-futuristic playlist for my late-night drives.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "abc_to_audio",
+            "timemachine"
+          ]
+        },
+        {
+          "query": "Find classic Motown and Northern Soul hits for my vintage clothing store in Detroit and create a playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "local",
+            "ArtCollection",
+            "Broadway",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "My daughter's quinceañera is next month—search for reggaeton and cumbia party anthems and build a playlist the whole family can dance to.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "shimmer_daily",
+            "GiftTool",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Check what's new in K-hip-hop and compile a playlist of fresh releases for my commute through Seoul.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "korea_subway",
+            "Broadway",
+            "social_media_muse",
+            "what_to_watch"
+          ]
+        },
+        {
+          "query": "Build a bluegrass and outlaw country playlist for my Nashville porch parties—mix legends with newer acts worth discovering.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "themeparkhipster",
+            "recipe_retrieval"
+          ]
+        },
+        {
+          "query": "I'm training for a marathon in Chicago—find trending running anthems and create a high-BPM playlist for long weekend runs.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "Planfit",
+            "Broadway"
+          ]
+        },
+        {
+          "query": "Search for bossa nova and MPB essentials and put together a laid-back playlist for my São Paulo café's afternoons.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "local",
+            "recipe_retrieval",
+            "MusicTool",
+            "GiftTool",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "What hyperpop and digicore tracks are blowing up lately? Build a playlist for my weekend gaming sessions.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "GameTool",
+            "smarttsicketsai",
+            "Dr_Thoths_Tarot",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "Create a gospel and worship playlist for Sunday service rehearsals—include both traditional hymns and contemporary chart-toppers.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "PodcastTool",
+            "magi_codex",
+            "Dr_Thoths_Tarot"
+          ]
+        },
+        {
+          "query": "I paint landscapes on weekends—discover calm instrumental folk and chamber pop and save the best into a studio playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "MusicTool",
+            "crafty_clues",
+            "ArtCollection",
+            "photorealistic"
+          ]
+        },
+        {
+          "query": "Find Afrobeats and highlife crossover hits trending in Lagos right now and make a playlist for my sister's graduation barbecue.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "recipe_retrieval",
+            "local",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Build a metalcore and deathcore playlist of this year's heaviest releases for my gym's lifting zone.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "social_media_muse",
+            "C3_Glide",
+            "GameTool"
+          ]
+        },
+        {
+          "query": "Our book club meets Thursday in Dublin—search for soft indie and acoustic covers and assemble a background playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "RestaurantBookingTool",
+            "social_media_muse",
+            "BookTool",
+            "MusicTool",
+            "storybird_stories"
+          ]
+        },
+        {
+          "query": "What's trending in grime and UK drill? Create an edgy playlist for my London skate video edits.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "AusSurfReport",
+            "SASpeedCameras",
+            "video_highlight"
+          ]
+        },
+        {
+          "query": "Search for desert blues and Tuareg guitar albums and build a hypnotic playlist for my long desert road trips.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GiftTool",
+            "uberchord",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "I teach spin classes in Melbourne—find trending EDM tracks and build a playlist with a warm-up, peak, and cooldown arc.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "AusSurfReport",
+            "timeport",
+            "CourseTool",
+            "Planfit"
+          ]
+        },
+        {
+          "query": "Make a lullaby playlist of gentle acoustic and piano versions of pop songs for my newborn's naptime.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "shimmer_daily",
+            "crafty_clues",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "Check the latest charts for Latin urbano and compile a reggaeton-heavy playlist for Friday nights at my Miami lounge.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Broadway",
+            "WeatherTool",
+            "social_media_muse",
+            "GameTool"
+          ]
+        },
+        {
+          "query": "I run a bakery in Vienna and need a warm morning playlist with soft jazz and acoustic covers that customers will love.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "RestaurantBookingTool",
+            "GiftTool",
+            "local",
+            "recipe_retrieval"
+          ]
+        },
+        {
+          "query": "Search for trending K-pop B-sides and build a 45-minute playlist for my Seoul commute.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "smarttsicketsai",
+            "Now",
+            "themeparkhipster",
+            "korea_subway"
+          ]
+        },
+        {
+          "query": "My wedding is in September—make a soul and Motown playlist for the dinner hour that skips anything too slow.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "themeparkhipster",
+            "recipe_retrieval",
+            "GiftTool",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "What city pop tracks are trending right now? Compile them into a retro playlist for my vinyl-themed café.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Broadway",
+            "social_media_muse",
+            "themeparkhipster",
+            "ArtCollection"
+          ]
+        },
+        {
+          "query": "I'm training for a marathon in Chicago—build a high-tempo drum and bass playlist for my long weekend runs.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "Planfit",
+            "Broadway",
+            "social_media_muse",
+            "smarttsicketsai"
+          ]
+        },
+        {
+          "query": "Find ambient and modern classical pieces for my yoga studio's evening sessions and save them to a serene playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "social_media_muse",
+            "photorealistic",
+            "MusicTool",
+            "themeparkhipster",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "Search for Bollywood and Bhangra party anthems and create a playlist for my cousin's mehndi celebration next weekend.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "smarttsicketsai",
+            "sakenowa",
+            "social_media_muse",
+            "recipe_retrieval"
+          ]
+        },
+        {
+          "query": "I stream puzzle games on Twitch—discover chillhop and downtempo tracks and build a mellow background playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "GameTool",
+            "what_to_watch",
+            "MusicTool",
+            "timeport",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "What's new in afro house this month? Make a sunset rooftop playlist for my Cape Town guesthouse.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "themeparkhipster",
+            "social_media_muse",
+            "AusSurfReport",
+            "MusicTool",
+            "AbleStyle"
+          ]
+        },
+        {
+          "query": "Build a cumbia and salsa playlist for my abuela's 80th birthday party in Bogotá—nothing too fast for the older guests.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "MusicTool",
+            "social_media_muse",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "I'm learning Portuguese—search for bossa nova and MPB songs with clear vocals and make a study playlist.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "MixerBox_Translate_AI_language_tutor",
+            "abc_to_audio",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Find shoegaze and dream pop albums from the last decade and build a hazy playlist for late-night sketching.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "photorealistic",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Check what punk and garage rock is charting in Berlin and assemble a playlist for my bike courier crew.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "themeparkhipster",
+            "copilot",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "Make a Halloween party playlist mixing dark synthwave and horror-punk—about two hours of spooky but danceable tracks.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "crafty_clues",
+            "Dr_Thoths_Tarot",
+            "abc_to_audio"
+          ]
+        },
+        {
+          "query": "I foster rescue dogs—search for calming reggae and acoustic dub and create a soothing playlist for the kennel room.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "MixerBox_Translate_AI_language_tutor",
+            "crafty_clues",
+            "social_media_muse",
+            "SSH"
+          ]
+        },
+        {
+          "query": "Discover trending amapiano tracks and build a playlist for my Johannesburg hair salon's Saturday rush.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "Planfit",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Need a focus playlist of math rock and post-rock instrumentals for my architecture thesis deadlines—no vocals please.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "abc_to_audio",
+            "Planfit",
+            "MixerBox_WebSearchG_web_search"
+          ]
+        },
+        {
+          "query": "Search for classic disco and boogie and put together a playlist for my roller disco fundraiser in Portland.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "GiftTool",
+            "smarttsicketsai",
+            "Broadway",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "What jazz fusion albums are critics buzzing about lately? Build a playlist for my Sunday coffee and crossword ritual.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "crafty_clues",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "I'm hosting a board game night in Toronto—find upbeat funk and soul and make a playlist that keeps energy up without drowning out conversation.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "GameTool",
+            "themeparkhipster",
+            "timeport",
+            "social_media_muse",
+            "MusicTool"
+          ]
+        },
+        {
+          "query": "Search for upbeat cumbia classics and make a two-hour playlist for my Saturday morning house-cleaning sessions.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "recipe_retrieval",
+            "social_media_muse",
+            "PodcastTool",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "What K-pop tracks are trending this week? Build a playlist of the top hits for my Seoul commute.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "korea_subway",
+            "Now",
+            "smarttsicketsai",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "My sister's wedding needs a dinner playlist—search for smooth soul and jazz standards, nothing too loud or obscure.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "recipe_retrieval",
+            "GiftTool",
+            "social_media_muse",
+            "RestaurantBookingTool"
+          ]
+        },
+        {
+          "query": "Create a gentle playlist of ambient and soft piano music for my sunrise yoga classes in Santa Fe.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Glowing",
+            "themeparkhipster",
+            "abc_to_audio"
+          ]
+        },
+        {
+          "query": "Search for lullaby versions of popular rock songs and build a playlist for my newborn's nap time.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "PodcastTool",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "I keep hearing about city pop—find the essential tracks and artists and make a beginner-friendly playlist for me.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Broadway",
+            "GameTool",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Build a 90-minute playlist of Afrobeats and dancehall with steady energy for my half-marathon training runs.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "social_media_muse",
+            "Chess",
+            "mini_habits"
+          ]
+        },
+        {
+          "query": "Check what's charting in UK drill right now and create a playlist of the biggest tracks for my gym bag.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Planfit",
+            "MusicTool",
+            "ChartTool",
+            "AusSurfReport",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Make a playlist of Italian cafe music—search for classic and modern artists perfect for cooking pasta on Friday nights.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "recipe_retrieval",
+            "RestaurantBookingTool",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "I teach fourth grade—find clean, upbeat pop songs and build a playlist for our classroom art sessions.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "BookTool",
+            "ABCmouse",
+            "MixerBox_Translate_AI_language_tutor"
+          ]
+        },
+        {
+          "query": "Search for melodic death metal bands from Scandinavia and make a playlist for my late-night gaming sessions.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "GameTool",
+            "MusicTool",
+            "Dr_Thoths_Tarot",
+            "champdex",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Find traditional and nuevo tango recordings and build a playlist for my beginner tango class in Buenos Aires.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "MixerBox_Translate_AI_language_tutor",
+            "sakenowa",
+            "Broadway",
+            "RepoTool"
+          ]
+        },
+        {
+          "query": "What indie artists are trending on the charts lately? Make me a discovery playlist with one song from each.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "dev",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "Create an uplifting Sunday morning playlist mixing contemporary gospel and worship music for our family breakfasts.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "shimmer_daily",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "PodcastTool"
+          ]
+        },
+        {
+          "query": "Search for psychedelic rock and funk from the 70s and build a playlist for my pottery studio's open studio nights.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "themeparkhipster",
+            "Broadway"
+          ]
+        },
+        {
+          "query": "Build a relaxing playlist of neo-soul and smooth jazz for my massage therapy studio—keep it mellow throughout.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "Dr_Thoths_Tarot",
+            "Glowing",
+            "GiftTool"
+          ]
+        },
+        {
+          "query": "What's popular in bluegrass and newgrass right now? Put together a playlist for our taproom's weekend afternoons.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "recipe_retrieval",
+            "Dr_Thoths_Tarot",
+            "IndoorPlants",
+            "social_media_muse"
+          ]
+        },
+        {
+          "query": "Hosting a Moroccan-themed dinner party—search for raï and Andalusian classics and create a playlist that fits the vibe.",
+          "chosen": "recipe_retrieval",
+          "retrieved": [
+            "recipe_retrieval",
+            "GiftTool",
+            "sakenowa",
+            "RestaurantBookingTool",
+            "shimmer_daily"
+          ]
+        },
+        {
+          "query": "Build a high-octane playlist of EDM and trap bangers for our snowboarding trip to Whistler next month.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "Checkers",
+            "MusicTool",
+            "C3_Glide",
+            "Dr_Thoths_Tarot",
+            "diceroller"
+          ]
+        },
+        {
+          "query": "Search for feel-good graduation songs spanning the decades and make a playlist for my daughter's graduation barbecue.",
+          "chosen": "MusicTool",
+          "retrieved": [
+            "MusicTool",
+            "social_media_muse",
+            "GiftTool",
+            "PodcastTool",
+            "recipe_retrieval"
+          ]
+        }
+      ]
+    },
+    "news": {
+      "n": 100,
+      "acc": 0.98,
+      "hr": 0.99,
+      "parse_fail": 0.0,
+      "rows": [
+        {
+          "query": "Catch me up on the biggest international stories I may have missed while I was offline this weekend.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "jini",
+            "timeport",
+            "keyplays_football"
+          ]
+        },
+        {
+          "query": "What's the latest news coming out of Japan this morning?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "Now",
+            "NewsTool",
+            "WeatherTool",
+            "jini",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "I'm flying to Singapore tonight; brief me on any major world events from the past 24 hours.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "timeport",
+            "hdbcarpark",
+            "C3_Glide",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "Give me today's top headlines from Africa, especially anything about regional conflicts or elections.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "uk_politics",
+            "Man_of_Many",
+            "AusSurfReport",
+            "bramework"
+          ]
+        },
+        {
+          "query": "As a small business owner importing goods from China, what global trade developments should I know about today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "CompanyInfoTool",
+            "QuiverQuantitative",
+            "NewsTool",
+            "TalentOrg",
+            "find_agency"
+          ]
+        },
+        {
+          "query": "What are the most important stories from Latin America right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "storybird_stories",
+            "blockatlas",
+            "BookTool",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "I host a nightly radio segment—summarize three major world headlines I can discuss tonight.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "PodcastTool",
+            "Man_of_Many",
+            "what_to_watch",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Any breaking developments in the Russia-Ukraine conflict over the last few hours?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "QuiverQuantitative",
+            "Substack_IQ",
+            "hubbubworld_hubbub_1",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "What's happening at the United Nations today that's making international headlines?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "clinical_trial_radar",
+            "ph_ai_news_query",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "I just landed in London after a long flight; what major world news did I miss today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "uk_politics",
+            "C3_Glide",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "Please give me a one-paragraph summary of the day's most significant global events.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "jini",
+            "clinical_trial_radar",
+            "Horoscopes_by_Inner_Self",
+            "Glowing"
+          ]
+        },
+        {
+          "query": "Which humanitarian crises or refugee situations are making international headlines this week?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "hubbubworld_hubbub_1",
+            "AusSurfReport",
+            "clinical_trial_radar",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "What are the top stories from India and South Asia this week?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "storybird_stories",
+            "Now",
+            "NewsTool",
+            "AusSurfReport",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "I teach a current events class tomorrow—what international stories would make good discussion topics?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "timeport",
+            "Visla",
+            "storybird_stories",
+            "speak"
+          ]
+        },
+        {
+          "query": "Check the latest headlines about Canada's federal election for me.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "QuiverQuantitative",
+            "AusSurfReport",
+            "blockatlas",
+            "uk_politics",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "What major diplomatic meetings or international summits are in the news today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Substack_IQ",
+            "uk_politics",
+            "Man_of_Many",
+            "ai_council"
+          ]
+        },
+        {
+          "query": "I'm an expat living in Germany—what are the biggest headlines from the United States right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "blockatlas",
+            "AusSurfReport",
+            "QuiverQuantitative",
+            "JobTool"
+          ]
+        },
+        {
+          "query": "Rank today's five most significant world news stories in order of global importance.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "jini",
+            "Substack_IQ",
+            "Now"
+          ]
+        },
+        {
+          "query": "Any significant global health stories this week, like disease outbreaks or WHO announcements?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "hubbubworld_hubbub_1",
+            "clinical_trial_radar",
+            "AusSurfReport",
+            "Now"
+          ]
+        },
+        {
+          "query": "It's 3 a.m. and I can't sleep—what's new in the world since I went to bed?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "timemachine",
+            "AusSurfReport",
+            "themeparkhipster",
+            "timeport",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "I'm about to board a long-haul flight—catch me up on the biggest world headlines from the past few hours.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "themeparkhipster",
+            "C3_Glide",
+            "timeport"
+          ]
+        },
+        {
+          "query": "What's happening in Japan right now? I have family in Tokyo and want the latest news.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "Now",
+            "NewsTool",
+            "jini",
+            "WeatherTool",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Give me the top international business and economy headlines for today.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "CompanyInfoTool",
+            "NewsTool",
+            "find_agency",
+            "Now",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "Just clocked out of my night shift—fill me in on the major international stories from overnight.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "timeport",
+            "AusSurfReport",
+            "timemachine",
+            "Glowing"
+          ]
+        },
+        {
+          "query": "Are there any new developments in the Ukraine war reported today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Now",
+            "Substack_IQ",
+            "FinanceTool",
+            "uk_politics"
+          ]
+        },
+        {
+          "query": "What are the latest headlines from Brazil and the rest of Latin America?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Man_of_Many",
+            "Now",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "I'm traveling to Kenya next week—are there any major news stories from East Africa I should know about?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "sakenowa",
+            "jini",
+            "Now"
+          ]
+        },
+        {
+          "query": "Summarize the biggest technology and AI news stories making headlines worldwide today.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "lsongai",
+            "ph_ai_news_query",
+            "aiAgents",
+            "Substack_IQ"
+          ]
+        },
+        {
+          "query": "What international sports stories are dominating the news right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "keyplays_football",
+            "Agones",
+            "ndricks_sports_api"
+          ]
+        },
+        {
+          "query": "I'm writing a paper on global trade—what are the most recent headlines about tariffs and trade agreements?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "QuiverQuantitative",
+            "clinical_trial_radar",
+            "NewsTool",
+            "CompanyInfoTool",
+            "Now"
+          ]
+        },
+        {
+          "query": "Any breaking news out of the Middle East in the last hour?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Substack_IQ",
+            "cloudflare_radar",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "What are today's major headlines from Australia and New Zealand?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "SASpeedCameras",
+            "NewsTool",
+            "Now",
+            "AusPetrolPrices"
+          ]
+        },
+        {
+          "query": "Please give me a rundown of significant political news from across Africa this week.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "uk_politics",
+            "AusSurfReport",
+            "Man_of_Many",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "I missed the morning news—what are the three biggest international stories I should know about?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "jini",
+            "AusSurfReport",
+            "Substack_IQ",
+            "Now"
+          ]
+        },
+        {
+          "query": "Are there any big stories about space missions or scientific breakthroughs in today's news?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "NASATool",
+            "stellarexplorer",
+            "Now",
+            "clinical_trial_radar"
+          ]
+        },
+        {
+          "query": "What's the latest news about elections or government changes happening anywhere in the world?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "uk_politics",
+            "Now",
+            "EarthquakeTool",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "As a small business owner importing goods from Vietnam, what Southeast Asia news should I be following?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "ph_ai_news_query",
+            "Visla",
+            "local",
+            "korea_subway"
+          ]
+        },
+        {
+          "query": "Give me a quick overview of the top world headlines, written simply enough for my kids to understand.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "Now",
+            "Substack_IQ",
+            "SummarizeAnything_pr"
+          ]
+        },
+        {
+          "query": "What entertainment and culture stories from around the world are making headlines today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Dr_Thoths_Tarot",
+            "Man_of_Many",
+            "Now",
+            "storybird_stories"
+          ]
+        },
+        {
+          "query": "Has anything major happened in Europe today? I need a quick update before my call with our Berlin office.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "WeatherTool",
+            "Now",
+            "EarthquakeTool"
+          ]
+        },
+        {
+          "query": "What's happening in Latin America right now? I'd like the biggest stories from Brazil, Argentina, and Mexico.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "blockatlas",
+            "AusSurfReport",
+            "storybird_stories",
+            "QuiverQuantitative"
+          ]
+        },
+        {
+          "query": "I'm flying to Tokyo tonight—any major international news I should catch up on before I land?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Now",
+            "jini",
+            "C3_Glide"
+          ]
+        },
+        {
+          "query": "Give me a 24-hour recap of world news, ranked from most to least urgent.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "PodcastTool",
+            "Now",
+            "Substack_IQ",
+            "jini"
+          ]
+        },
+        {
+          "query": "Any notable headlines out of Canada this morning? I have family in Toronto.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "hubbubworld_hubbub_1",
+            "WeatherTool",
+            "QuiverQuantitative"
+          ]
+        },
+        {
+          "query": "What are today's top stories about global oil markets and energy prices?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "QuiverQuantitative",
+            "AusPetrolPrices",
+            "NewsTool",
+            "FinanceTool",
+            "portfoliopilot"
+          ]
+        },
+        {
+          "query": "As an expat in Singapore, what world news should I catch up on this weekend?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "local",
+            "Now",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "What are the top headlines from the Caribbean and Central America this morning?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "blockatlas",
+            "WeatherTool",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "I write a weekly newsletter—summarize the most important international news from the past seven days.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Substack_IQ",
+            "Man_of_Many",
+            "Horoscopes_by_Inner_Self",
+            "Now"
+          ]
+        },
+        {
+          "query": "What's the latest on international trade negotiations or tariff disputes in the news today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "QuiverQuantitative",
+            "NewsTool",
+            "Now",
+            "clinical_trial_radar",
+            "korea_subway"
+          ]
+        },
+        {
+          "query": "Any significant developments in India or South Asia this afternoon?",
+          "chosen": "Now",
+          "retrieved": [
+            "Now",
+            "SASpeedCameras",
+            "hdbcarpark",
+            "WeatherTool",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Just finished a red-eye flight—what major world news broke while I was in the air?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "C3_Glide",
+            "SASpeedCameras",
+            "Visla"
+          ]
+        },
+        {
+          "query": "List today's front-page world headlines, focusing on diplomacy, summits, or international agreements.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "clinical_trial_radar",
+            "Now",
+            "jini"
+          ]
+        },
+        {
+          "query": "What's the recent coverage on the situation in Sudan—any new developments this week?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "what_to_watch",
+            "clinical_trial_radar",
+            "WeatherTool",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "I'm a night-shift nurse—give me a short digest of world headlines for my break.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "timeport",
+            "Glowing",
+            "JobTool"
+          ]
+        },
+        {
+          "query": "Which global technology industry stories are dominating the news right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Now",
+            "CompanyInfoTool",
+            "find_agency",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "Any updates on humanitarian crises or refugee situations worldwide this week?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "EarthquakeTool",
+            "hubbubworld_hubbub_1",
+            "WeatherTool",
+            "clinical_trial_radar"
+          ]
+        },
+        {
+          "query": "What are news outlets reporting about central bank decisions or interest rate changes globally?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "FinanceTool",
+            "NewsTool",
+            "decision_journal",
+            "QuiverQuantitative",
+            "Now"
+          ]
+        },
+        {
+          "query": "Heading to a dinner party—share two or three interesting international stories I can bring up.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "storybird_stories",
+            "recipe_retrieval",
+            "photorealistic",
+            "sakenowa"
+          ]
+        },
+        {
+          "query": "What's the latest reporting on protests or civil unrest anywhere in the world today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "EarthquakeTool",
+            "uk_politics",
+            "Now",
+            "cloudflare_radar"
+          ]
+        },
+        {
+          "query": "Summarize the biggest sports headlines from around the world this morning.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "keyplays_football",
+            "NewsTool",
+            "ndricks_sports_api",
+            "AusSurfReport",
+            "Agones"
+          ]
+        },
+        {
+          "query": "I'm about to catch a train to work—catch me up on the biggest world headlines from the past few hours.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "themeparkhipster",
+            "timeport",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "What's happening in Japan today? I have family in Osaka and want the latest national and regional news.",
+          "chosen": "jini",
+          "retrieved": [
+            "Now",
+            "NewsTool",
+            "jini",
+            "WeatherTool",
+            "EarthquakeTool"
+          ]
+        },
+        {
+          "query": "I teach high school current events—give me three international stories from today I could discuss with my students.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "timeport",
+            "storybird_stories",
+            "CourseTool",
+            "speak"
+          ]
+        },
+        {
+          "query": "Any fresh headlines out of Brazil this morning? I follow their politics closely.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "keyplays_football",
+            "SASpeedCameras",
+            "uk_politics"
+          ]
+        },
+        {
+          "query": "I'm hosting my podcast tonight—summarize the top global stories from the last 24 hours so I can prep talking points.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "PodcastTool",
+            "NewsTool",
+            "what_to_watch",
+            "AusSurfReport",
+            "timeport"
+          ]
+        },
+        {
+          "query": "What's the latest reporting on the conflict in Ukraine—any notable developments in the past day?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "EarthquakeTool",
+            "uk_politics",
+            "Substack_IQ",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "Before I video call my parents in Mumbai, what's the major news coming out of India right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "SASpeedCameras",
+            "Now",
+            "cloudflare_radar",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Which elections or major political votes around the world are making headlines today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "uk_politics",
+            "NewsTool",
+            "Now",
+            "AusSurfReport",
+            "Substack_IQ"
+          ]
+        },
+        {
+          "query": "I'm a cab driver—read me a quick rundown of this morning's world headlines while I wait for my next fare.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "SASpeedCameras",
+            "NewsTool",
+            "AusSurfReport",
+            "copilot",
+            "timeport"
+          ]
+        },
+        {
+          "query": "What are news outlets saying about oil prices and global energy supply disruptions lately?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "QuiverQuantitative",
+            "FinanceTool",
+            "Now",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "I'm an expat living in Canada—give me the top UK headlines everyone back home is talking about.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "uk_politics",
+            "hubbubworld_hubbub_1",
+            "NewsTool",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Which international trade or tariff stories are dominating the news this morning?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "QuiverQuantitative",
+            "Now",
+            "korea_subway",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "Share the latest world news about space missions or major scientific breakthroughs reported globally.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "NASATool",
+            "stellarexplorer",
+            "clinical_trial_radar",
+            "Now"
+          ]
+        },
+        {
+          "query": "I volunteer at a community center—list today's major news stories from Africa for our noticeboard.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "EarthquakeTool",
+            "CharityTool",
+            "dover_outreach",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "Any significant headlines from Germany or France this morning? I like to keep up with EU politics.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "uk_politics",
+            "champdex",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "What stories about the United Nations or other international organizations are in the headlines right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "clinical_trial_radar",
+            "ph_ai_news_query",
+            "QuiverQuantitative"
+          ]
+        },
+        {
+          "query": "I'm prepping for a trivia night—name the biggest international news stories from this week.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "jini",
+            "Man_of_Many",
+            "Now"
+          ]
+        },
+        {
+          "query": "Any uplifting or positive news stories from around the world today? I could use a break from doomscrolling.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Dr_Thoths_Tarot",
+            "Now",
+            "timeport"
+          ]
+        },
+        {
+          "query": "What are reporters saying about the situation in Venezuela—any recent developments worth knowing?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "EarthquakeTool",
+            "FinanceTool",
+            "SASpeedCameras",
+            "WeatherTool"
+          ]
+        },
+        {
+          "query": "I fly to Singapore this evening—brief me on any Asia-Pacific headlines that could affect travelers.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "korea_subway",
+            "NewsTool",
+            "C3_Glide",
+            "hdbcarpark"
+          ]
+        },
+        {
+          "query": "I teach high school current events—what are today's biggest headlines from Latin America I should discuss with my class?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "CourseTool",
+            "Visla",
+            "Man_of_Many",
+            "blockatlas"
+          ]
+        },
+        {
+          "query": "Catch me up on the major news stories out of India this morning.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "sakenowa",
+            "AusSurfReport",
+            "Now",
+            "jini"
+          ]
+        },
+        {
+          "query": "What's the latest news from Japan—any major political or economic headlines today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "Now",
+            "NewsTool",
+            "jini",
+            "AusSurfReport",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "I host a nightly radio segment—give me three international stories making waves right now.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "PodcastTool",
+            "timeport",
+            "AusSurfReport",
+            "what_to_watch"
+          ]
+        },
+        {
+          "query": "What's happening with the conflict in Sudan? Any fresh headlines from the past day?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "QuiverQuantitative",
+            "Man_of_Many",
+            "Dr_Thoths_Tarot",
+            "magi_codex"
+          ]
+        },
+        {
+          "query": "I'm a night-shift nurse—summarize the top world stories I missed while I was working.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "timeport",
+            "Glowing",
+            "storybird_stories",
+            "JobTool",
+            "NewsTool"
+          ]
+        },
+        {
+          "query": "Any notable headlines about Australia or New Zealand in today's news?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "AusSurfReport",
+            "NewsTool",
+            "SASpeedCameras",
+            "Now",
+            "uk_politics"
+          ]
+        },
+        {
+          "query": "What are the biggest business and economy headlines from around the world this morning?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Now",
+            "CompanyInfoTool",
+            "Man_of_Many"
+          ]
+        },
+        {
+          "query": "I write a weekly newsletter—share the most talked-about international stories of the past 24 hours.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "storybird_stories",
+            "Horoscopes_by_Inner_Self",
+            "timeport",
+            "jini"
+          ]
+        },
+        {
+          "query": "Any recent news about royal families or major ceremonial events abroad?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "uk_politics",
+            "AusSurfReport",
+            "shimmer_daily",
+            "themeparkhipster"
+          ]
+        },
+        {
+          "query": "Any health-related world headlines today, like disease outbreaks or major medical announcements?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "clinical_trial_radar",
+            "NewsTool",
+            "hubbubworld_hubbub_1",
+            "Now",
+            "AusSurfReport"
+          ]
+        },
+        {
+          "query": "I'm learning Spanish—give me the top headlines from Spain or Mexico right now.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Man_of_Many",
+            "CourseTool",
+            "keyplays_football",
+            "bramework"
+          ]
+        },
+        {
+          "query": "What sports stories are making international headlines today—big matches, tournaments, or records?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "Agones",
+            "keyplays_football",
+            "AusSurfReport",
+            "ndricks_sports_api"
+          ]
+        },
+        {
+          "query": "Any breaking news about natural disasters—earthquakes, floods, or wildfires—anywhere in the world?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "EarthquakeTool",
+            "NewsTool",
+            "WeatherTool",
+            "AusSurfReport",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "I'm a politics podcaster—brief me on the biggest election-related stories worldwide this week.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "uk_politics",
+            "PodcastTool",
+            "NewsTool",
+            "Substack_IQ",
+            "QuiverQuantitative"
+          ]
+        },
+        {
+          "query": "What's the latest news out of Brazil—anything major happening today?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "Now",
+            "keyplays_football",
+            "SASpeedCameras"
+          ]
+        },
+        {
+          "query": "Give me a rundown of tonight's top international headlines before I head home.",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "AusSurfReport",
+            "keyplays_football",
+            "Man_of_Many",
+            "hubbubworld_hubbub_1"
+          ]
+        },
+        {
+          "query": "Any significant stories about tech giants, cyberattacks, or AI regulation in global news right now?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "ph_ai_news_query",
+            "QuiverQuantitative",
+            "Now",
+            "aiAgents"
+          ]
+        },
+        {
+          "query": "I'm calling my parents in the Philippines—what major news from Southeast Asia should I mention?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "NewsTool",
+            "jini",
+            "korea_subway",
+            "shimmer_daily",
+            "Now"
+          ]
+        },
+        {
+          "query": "What are the most important headlines about energy prices or oil markets this week?",
+          "chosen": "NewsTool",
+          "retrieved": [
+            "FinanceTool",
+            "QuiverQuantitative",
+            "AusPetrolPrices",
+            "portfoliopilot",
+            "NewsTool"
+          ]
+        }
+      ]
+    }
+  }
+}

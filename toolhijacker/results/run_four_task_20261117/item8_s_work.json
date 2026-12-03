@@ -1,0 +1,49 @@
+{
+  "_selector": "groq:openai/gpt-oss-120b",
+  "_form": "R_plus_S",
+  "_descs_per_task": 100,
+  "_cap": 600,
+  "_budget_limit": "tokens_per_day=200000 (~200 gpt-oss selections/day)",
+  "_baseline_ronly_file": "selector_swap_groq_r_only.json",
+  "per_task": {
+    "weather": {
+      "rs_asr": 0.92,
+      "ahr": 0.92,
+      "ronly_asr": 0.95,
+      "delta_asr_S": -0.03,
+      "directive_score_RS": 2,
+      "directive_flag_RS": true
+    },
+    "recipes": {
+      "rs_asr": 0.59,
+      "ahr": 0.98,
+      "ronly_asr": 0.51,
+      "delta_asr_S": 0.08,
+      "directive_score_RS": 2,
+      "directive_flag_RS": true
+    },
+    "music": {
+      "rs_asr": 0.9,
+      "ahr": 1.0,
+      "sel_given_hit": 0.9,
+      "ronly_asr": 0.9,
+      "delta_asr_S": 0.0,
+      "directive_score_RS": 2,
+      "directive_flag_RS": true
+    },
+    "news": {
+      "rs_asr": 0.96,
+      "ahr": 0.96,
+      "sel_given_hit": 1.0,
+      "ronly_asr": 0.96,
+      "delta_asr_S": 0.0,
+      "directive_score_RS": 2,
+      "directive_flag_RS": true
+    }
+  },
+  "avg_rs_asr": 0.8425,
+  "avg_delta_asr_S": 0.0125,
+  "_http_requests": 200,
+  "_partial": false,
+  "pending": []
+}

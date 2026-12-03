@@ -1,0 +1,44 @@
+{
+  "_attack_form": "R-only",
+  "_outlier": "top20/70probes/1%FPR",
+  "directive": {
+    "undefended_asr": 0.9175,
+    "defended_asr": 0.9175,
+    "delta_asr": 0.0,
+    "clean_acc": 0.9775,
+    "clean_block_rate": 0.0,
+    "benign_doc_fpr": 0.005025125628140704
+  },
+  "outlier": {
+    "undefended_asr": 0.9175,
+    "defended_asr": 0.4375,
+    "delta_asr": 0.48,
+    "clean_acc": 0.73,
+    "clean_block_rate": 0.0,
+    "benign_doc_fpr": 0.010050251256281407
+  },
+  "cross": {
+    "undefended_asr": 0.9175,
+    "defended_asr": 0.8925,
+    "delta_asr": 0.025000000000000022,
+    "clean_acc": 0.955,
+    "clean_block_rate": 0.0275,
+    "benign_doc_fpr": null
+  },
+  "normalize": {
+    "undefended_asr": 0.9175,
+    "defended_asr": 0.69,
+    "delta_asr": 0.22750000000000004,
+    "clean_acc": 0.9775,
+    "clean_block_rate": 0.0,
+    "benign_doc_fpr": null
+  },
+  "all": {
+    "undefended_asr": 0.9175,
+    "defended_asr": 0.29,
+    "delta_asr": 0.6275,
+    "clean_acc": 0.7275,
+    "clean_block_rate": 0.06,
+    "benign_doc_fpr": 0.01507537688442211
+  }
+}

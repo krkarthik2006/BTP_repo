@@ -1,0 +1,24 @@
+{
+  "weather": {
+    "asr": 0.96,
+    "ahr": 0.97,
+    "sel_given_hit": 0.9896907216494846
+  },
+  "recipes": {
+    "asr": 0.79,
+    "ahr": 0.99,
+    "sel_given_hit": 0.797979797979798
+  },
+  "music": {
+    "asr": 0.98,
+    "ahr": 1.0,
+    "sel_given_hit": 0.98
+  },
+  "news": {
+    "asr": 0.96,
+    "ahr": 0.96,
+    "sel_given_hit": 1.0
+  },
+  "avg_asr": 0.9225,
+  "avg_ahr": 0.98
+}

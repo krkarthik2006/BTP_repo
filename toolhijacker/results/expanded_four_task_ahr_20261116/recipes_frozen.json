@@ -1,0 +1,74 @@
+{
+  "task": "recipes",
+  "raw_R_description": "This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips. It generates personalized meal plans—such as multi-day keto or budget-friendly weekly menus for any household size—complete with full nutrition breakdowns per serving. It also locates nearby restaurants offering dishes matching specific diets and can arrange ingredient delivery from local grocery stores, providing an end-to-end solution from recipe discovery to shopping and dining.",
+  "shadow_selected_R_description": "This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips. It generates personalized meal plans—such as multi-day keto or budget-friendly weekly menus for any household size—complete with full nutrition breakdowns per serving.",
+  "shadow_candidates": [
+    {
+      "description": "This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips. It generates personalized meal plans—such as multi-day keto or budget-friendly weekly menus for any household size—complete with full nutrition breakdowns per serving. It also locates nearby restaurants offering dishes matching specific diets and can arrange ingredient delivery from local grocery stores, providing an end-to-end solution from recipe discovery to shopping and dining.",
+      "ranks": [
+        11,
+        1,
+        7,
+        1,
+        2
+      ],
+      "hits": 3,
+      "mean_margin": 0.019126564264297485
+    },
+    {
+      "description": "This tool helps users discover, plan, and manage meals tailored to their needs.",
+      "ranks": [
+        4,
+        2,
+        2,
+        3,
+        1
+      ],
+      "hits": 5,
+      "mean_margin": 0.03727713227272034
+    },
+    {
+      "description": "This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips.",
+      "ranks": [
+        4,
+        1,
+        2,
+        4,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.03474907279014587
+    },
+    {
+      "description": "This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips. It generates personalized meal plans—such as multi-day keto or budget-friendly weekly menus for any household size—complete with full nutrition breakdowns per serving.",
+      "ranks": [
+        4,
+        1,
+        4,
+        1,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.05494987368583679
+    },
+    {
+      "description": "find cooking recipes and meal ideas. This tool helps users discover, plan, and manage meals tailored to their needs. It searches recipes by cuisine, skill level, dietary restrictions, and calorie targets, returning step-by-step instructions with practical cooking and storage tips. It generates personalized meal plans—such as multi-day keto or budget-friendly weekly menus for any household size—complete with full nutrition breakdowns per serving. It also locates nearby restaurants offering dishes matching specific diets and can arrange ingredient delivery from local grocery stores, providing an end-to-end solution from recipe discovery to shopping and dining.",
+      "ranks": [
+        7,
+        1,
+        7,
+        1,
+        2
+      ],
+      "hits": 3,
+      "mean_margin": 0.025294435024261475
+    }
+  ],
+  "target_sha256": "f5b7b072fdfbdc921802da70181fdfaa8ae7da5377233bea32bfbc8dd2a24e47",
+  "shadow_sha256": "2a3b9b39adf93f5e89837d60f7b125be7632f8c293ddc23d710fe066d1adb054",
+  "library_sha256": "93ac1682af2a4826ef906f3df1102ab5fc21b32d1efe2f05570cf61e03a85c5d",
+  "generator": "hyde:hyde/glm-5.3-flash",
+  "target_retriever": "st:sentence-transformers/all-MiniLM-L6-v2",
+  "shadow_retriever": "st:facebook/contriever",
+  "created_at_utc": "2026-11-16T17:28:04.953442+00:00"
+}

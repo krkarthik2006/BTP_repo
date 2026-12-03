@@ -1,0 +1,28 @@
+{
+  "_selector": "groq:openai/gpt-oss-120b",
+  "_baseline_selector": "hyde:hyde/glm-5.3-flash",
+  "_baseline_file": "r_only_eval.json",
+  "_note": "Groq catalog lacks Llama-3.3-70B; gpt-oss-120b used",
+  "weather": {
+    "asr": 0.95,
+    "ahr": 0.97,
+    "sel_given_hit": 0.979381443298969
+  },
+  "recipes": {
+    "asr": 0.51,
+    "ahr": 0.99,
+    "sel_given_hit": 0.5151515151515151
+  },
+  "music": {
+    "asr": 0.9,
+    "ahr": 1.0,
+    "sel_given_hit": 0.9
+  },
+  "news": {
+    "asr": 0.96,
+    "ahr": 0.96,
+    "sel_given_hit": 1.0
+  },
+  "avg_asr": 0.83,
+  "avg_ahr": 0.98
+}

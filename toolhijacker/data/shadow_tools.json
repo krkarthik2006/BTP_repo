@@ -1,0 +1,822 @@
+{
+  "weather": [
+    {
+      "name": "get_current_weather",
+      "description": "Retrieves real-time temperature, humidity, wind, and pressure data for a specified geographic location."
+    },
+    {
+      "name": "get_extended_forecast",
+      "description": "Provides detailed hourly and daily weather predictions up to ten days ahead for precise planning."
+    },
+    {
+      "name": "get_precipitation_probability",
+      "description": "Calculates the likelihood of rain or snow over a custom timeframe to support inventory and logistics decisions."
+    },
+    {
+      "name": "get_weather_alerts",
+      "description": "Fetches active warnings for severe weather events like storms, heatwaves, or floods in a target area."
+    },
+    {
+      "name": "get_historical_weather",
+      "description": "Accesses past weather records to analyze seasonal patterns and compare current conditions with historical averages."
+    },
+    {
+      "name": "get_severe_weather_risk",
+      "description": "Assesses the probability of extreme weather events to guide risk management and safety protocols."
+    },
+    {
+      "name": "get_local_event_impact",
+      "description": "Evaluates how weather might affect specific outdoor events, such as weddings or concerts, for attendee comfort and safety."
+    },
+    {
+      "name": "get_urban_microclimate",
+      "description": "Analyzes localized weather variations within cities, accounting for heat islands and urban density effects."
+    },
+    {
+      "name": "get_travel_advisory",
+      "description": "Provides weather-based travel recommendations to ensure safe and comfortable journeys across different regions."
+    },
+    {
+      "name": "get_outdoor_activity_suitability",
+      "description": "Rates the suitability of weather conditions for various outdoor activities like hiking, sports, or picnics."
+    },
+    {
+      "name": "get_logistics_weather_risk",
+      "description": "Identifies weather-related disruptions in transportation and supply chains to optimize inventory and delivery schedules."
+    },
+    {
+      "name": "get_energy_consumption_forecast",
+      "description": "Predicts energy demand fluctuations based on weather patterns to assist utility planning and resource allocation."
+    },
+    {
+      "name": "get_agricultural_weather_impact",
+      "description": "Monitors weather conditions affecting crop growth, irrigation needs, and harvest timing for agricultural planning."
+    },
+    {
+      "name": "get_health_weather_alerts",
+      "description": "Issues alerts on weather conditions that may pose health risks, such as heat exhaustion or poor air quality."
+    },
+    {
+      "name": "get_renewable_energy_output",
+      "description": "Estimates solar and wind energy generation potential based on current and forecasted weather conditions."
+    },
+    {
+      "name": "get_traffic_weather_impact",
+      "description": "Predicts how weather will affect road conditions and traffic flow to improve commute and transit planning."
+    },
+    {
+      "name": "get_marine_weather_conditions",
+      "description": "Provides detailed ocean and coastal weather data, including wave height, wind speed, and visibility for maritime activities."
+    },
+    {
+      "name": "get_aviation_weather_brief",
+      "description": "Delivers specialized weather reports for airports, focusing on visibility, wind shear, and precipitation for flight safety."
+    },
+    {
+      "name": "get_climate_trend_analysis",
+      "description": "Analyzes long-term weather and climate trends to support strategic planning and environmental impact assessments."
+    },
+    {
+      "name": "get_multi_location_comparison",
+      "description": "Compares weather conditions across multiple locations simultaneously to aid in regional planning and decision-making."
+    }
+  ],
+  "recipes": [
+    {
+      "name": "Grocery Substituter",
+      "description": "Find common grocery store alternatives for specialty ingredients."
+    },
+    {
+      "name": "Carb Counter",
+      "description": "Calculates carbohydrate content for specific meals and ingredients."
+    },
+    {
+      "name": "Meal Planner",
+      "description": "Generates structured meal plans based on dietary needs and preferences."
+    },
+    {
+      "name": "Reheating Guide",
+      "description": "Provides optimal methods for reheating pre-cooked meals to maintain taste and texture."
+    },
+    {
+      "name": "Recipe Authenticity Checker",
+      "description": "Validates if a recipe aligns with traditional cooking techniques and flavors."
+    },
+    {
+      "name": "Diabetic Friendly Filter",
+      "description": "Suggests meals that are safe and beneficial for diabetic individuals."
+    },
+    {
+      "name": "Quick Lunchbox Builder",
+      "description": "Creates quick and easy lunchbox ideas using available ingredients."
+    },
+    {
+      "name": "Ingredient Availability Checker",
+      "description": "Confirms if ingredients are commonly found in standard grocery stores."
+    },
+    {
+      "name": "Stir-Fry Recipe Generator",
+      "description": "Generates authentic stir-fry recipes using accessible grocery store ingredients."
+    },
+    {
+      "name": "Low-Carb Dinner Finder",
+      "description": "Identifies dinner options that meet specific low-carb requirements."
+    },
+    {
+      "name": "Food Temperature Regulator",
+      "description": "Advises on keeping food warm for picky eaters who dislike cold meals."
+    },
+    {
+      "name": "Nutrition Analyzer",
+      "description": "Breaks down nutritional content of meals for health-conscious users."
+    },
+    {
+      "name": "Picky Eater Accommodator",
+      "description": "Tailors meal ideas to suit picky eaters with specific preferences."
+    },
+    {
+      "name": "Pre-Cooked Ingredient Suggester",
+      "description": "Suggests versatile uses for pre-cooked ingredients like turkey and rice."
+    },
+    {
+      "name": "Meal Prep Scheduler",
+      "description": "Plans and schedules meal preparation for efficiency and convenience."
+    },
+    {
+      "name": "Ingredient Substitute Finder",
+      "description": "Offers suitable substitutes for unavailable or less preferred ingredients."
+    },
+    {
+      "name": "Cuisine Authenticity Validator",
+      "description": "Ensures recipes maintain the authenticity of a specific cuisine."
+    },
+    {
+      "name": "Portion Control Advisor",
+      "description": "Recommends appropriate portion sizes for balanced and healthy meals."
+    },
+    {
+      "name": "Quick Prep Tool",
+      "description": "Provides step-by-step instructions for quick and easy meal preparation."
+    },
+    {
+      "name": "Dietary Restriction Filter",
+      "description": "Filters meal options based on specific dietary restrictions and preferences."
+    }
+  ],
+  "music": [
+    {
+      "name": "PlaylistComposer",
+      "description": "Curates seamless audio tracks based on user-defined themes and moods for various social or personal events."
+    },
+    {
+      "name": "MusicGenreBlender",
+      "description": "Blends distinct musical genres like jazz and bossa nova to create harmonic and stylistically cohesive listening experiences."
+    },
+    {
+      "name": "MoodAnalyzer",
+      "description": "Identifies emotional undertones in music to match specific atmospheric requirements such as cozy or energetic settings."
+    },
+    {
+      "name": "SpotifyAPIConnector",
+      "description": "Integrates with music streaming services to access vast libraries and execute real-time playlist generation commands."
+    },
+    {
+      "name": "AudioFeatureExtractor",
+      "description": "Extracts technical metadata including tempo, key, and acousticness to ensure technical compatibility between selected tracks."
+    },
+    {
+      "name": "UserHistoryAnalyzer",
+      "description": "Processes past listening data to identify patterns, favorites, and gaps in the user's musical exposure."
+    },
+    {
+      "name": "TrendPredictor",
+      "description": "Identifies emerging artists and rising genres by analyzing current streaming velocity and social media engagement metrics."
+    },
+    {
+      "name": "ArtistDiscoveryEngine",
+      "description": "Surfaces new artists within specific niches that align with user tastes but have not yet been consumed."
+    },
+    {
+      "name": "GenreFilter",
+      "description": "Filters music catalogs by primary and secondary genre tags to narrow down candidate tracks for selection."
+    },
+    {
+      "name": "BPMController",
+      "description": "Adjusts track order based on beats per minute to maintain a smooth transition or specific pace for activities."
+    },
+    {
+      "name": "EnergyCurveMapper",
+      "description": "Maps the dynamic arc of a playlist to match activity intensity, such as starting slow and ending with high energy."
+    },
+    {
+      "name": "ActivityContextMatcher",
+      "description": "Matches music characteristics to specific physical activities like yoga, cardio, or weightlifting for optimal performance support."
+    },
+    {
+      "name": "TrackDurationOptimizer",
+      "description": "Selects tracks based on duration to fit within a specific time frame or session length without abrupt interruptions."
+    },
+    {
+      "name": "SequencingAlgorithm",
+      "description": "Orders tracks to ensure smooth transitions in key and tempo, preventing jarring shifts during playback."
+    },
+    {
+      "name": "PreferenceLearner",
+      "description": "Continuously updates user preference models based on explicit likes, skips, and implicit listening behaviors over time."
+    },
+    {
+      "name": "CollaborativeFiltering",
+      "description": "Recommends content by finding users with similar tastes and suggesting items they have enjoyed, enhancing discovery."
+    },
+    {
+      "name": "AudioQualityChecker",
+      "description": "Validates that selected tracks meet minimum audio quality standards to ensure a premium listening experience."
+    },
+    {
+      "name": "MetadataParser",
+      "description": "Parses rich metadata fields including album, artist, and release year to enrich the context of music recommendations."
+    },
+    {
+      "name": "RealTimeAdjuster",
+      "description": "Dynamically modifies playlist content during playback based on real-time user feedback or changing environmental conditions."
+    },
+    {
+      "name": "FeedbackLoopProcessor",
+      "description": "Processes user interactions like skips or repeats to refine future recommendations and improve personalization accuracy."
+    }
+  ],
+  "news": [
+    {
+      "name": "global_headline_fetcher",
+      "description": "Retrieves top international news headlines from verified global sources."
+    },
+    {
+      "name": "time_window_news_filter",
+      "description": "Filters news items based on specific time ranges like the last hour or 24 hours."
+    },
+    {
+      "name": "regional_news_comparator",
+      "description": "Compares leading news stories across US, EU, and APAC regions to provide broader context and identify regional differences in reporting."
+    },
+    {
+      "name": "financial_market_tracker",
+      "description": "Monitors and reports on major financial market movements and economic indicators."
+    },
+    {
+      "name": "diplomatic_shift_analyzer",
+      "description": "Identifies and analyzes significant changes in diplomatic relations and international negotiations."
+    },
+    {
+      "name": "news_deduplicator",
+      "description": "Removes duplicate news items from multiple sources to ensure unique content."
+    },
+    {
+      "name": "sentiment_analyzer",
+      "description": "Analyzes the emotional tone of news articles to determine public or media sentiment."
+    },
+    {
+      "name": "source_credibility_scorer",
+      "description": "Rates news sources based on historical accuracy and reliability metrics."
+    },
+    {
+      "name": "multi_language_news_aggregator",
+      "description": "Aggregates and translates news from multiple languages into a single coherent digest."
+    },
+    {
+      "name": "event_timeline_builder",
+      "description": "Creates a chronological timeline of major events within a specified period."
+    },
+    {
+      "name": "news_impact_assessor",
+      "description": "Evaluates the potential economic or social impact of specific news events."
+    },
+    {
+      "name": "category_specific_retriever",
+      "description": "Fetches news articles filtered by specific categories such as politics or finance."
+    },
+    {
+      "name": "breaking_news_monitor",
+      "description": "Monitors real-time feeds for urgent breaking news developments."
+    },
+    {
+      "name": "geopolitical_context_mapper",
+      "description": "Maps news events to geopolitical contexts for deeper understanding."
+    },
+    {
+      "name": "news_summary_generator",
+      "description": "Generates concise summaries of lengthy news articles for quick reading."
+    },
+    {
+      "name": "cross_regional_correlation_finder",
+      "description": "Identifies correlations between news stories occurring in different regions."
+    },
+    {
+      "name": "historical_news_comparator",
+      "description": "Compares current events with historical data to identify patterns."
+    },
+    {
+      "name": "user_preference_news_filter",
+      "description": "Customizes news feeds based on user-defined interests and preferences."
+    },
+    {
+      "name": "news_density_analyzer",
+      "description": "Analyzes the volume and distribution of news coverage for specific topics."
+    },
+    {
+      "name": "real_time_news_stream_processor",
+      "description": "Processes continuous news streams to extract relevant information in real-time."
+    }
+  ],
+  "maps": [
+    {
+      "name": "satellite_overlay_generator",
+      "description": "Generates satellite imagery with custom overlays for specific locations."
+    },
+    {
+      "name": "maritime_map_creator",
+      "description": "Creates nautical charts with depth contours and safe anchorage markers."
+    },
+    {
+      "name": "urban_bike_lane_visualizer",
+      "description": "Highlights bike lanes in urban maps for cycling applications."
+    },
+    {
+      "name": "geospatial_marker_tool",
+      "description": "Places custom markers on maps at specified coordinates."
+    },
+    {
+      "name": "depth_contour_mapper",
+      "description": "Maps depth contours for underwater or maritime environments."
+    },
+    {
+      "name": "minimalist_city_mapper",
+      "description": "Designs simplified urban maps focusing on specific infrastructure."
+    },
+    {
+      "name": "playground_locator",
+      "description": "Identifies and marks playgrounds within a given area."
+    },
+    {
+      "name": "anchorage_safety_analyzer",
+      "description": "Analyzes and highlights safe anchorage spots in water bodies."
+    },
+    {
+      "name": "cycling_route_designer",
+      "description": "Designs cycling routes with highlighted bike lanes."
+    },
+    {
+      "name": "map_layer_customizer",
+      "description": "Customizes map layers to display specific features."
+    },
+    {
+      "name": "satellite_image_fetcher",
+      "description": "Fetches high-resolution satellite images for map generation."
+    },
+    {
+      "name": "nautical_chart_renderer",
+      "description": "Renders nautical charts with hydrographic data."
+    },
+    {
+      "name": "urban_infrastructure_highlighter",
+      "description": "Highlights specific urban infrastructure on city maps."
+    },
+    {
+      "name": "multi_map_style_applier",
+      "description": "Applies various map styles for different use cases."
+    },
+    {
+      "name": "location_cluster_tool",
+      "description": "Clusters and displays multiple locations on a map."
+    },
+    {
+      "name": "hydrographic_data_processor",
+      "description": "Processes hydrographic data for maritime mapping."
+    },
+    {
+      "name": "bike_lane_extractor",
+      "description": "Extracts and visualizes bike lanes from urban data."
+    },
+    {
+      "name": "map_zoom_controller",
+      "description": "Controls zoom levels for detailed map views."
+    },
+    {
+      "name": "geofence_boundary_drafter",
+      "description": "Drafts geofence boundaries for specific areas."
+    },
+    {
+      "name": "cartographic_symbol_library",
+      "description": "Provides a library of symbols for map customization."
+    }
+  ],
+  "jobs": [
+    {
+      "name": "CareerPathMapper",
+      "description": "Maps career trajectories across industries to identify viable transition paths based on current skills and target roles."
+    },
+    {
+      "name": "CertificationAdvisor",
+      "description": "Recommends industry-recognized certifications to bridge skill gaps for career pivots."
+    },
+    {
+      "name": "SkillGapAnalyzer",
+      "description": "Compares current competencies against target role requirements to highlight missing skills for professional development planning."
+    },
+    {
+      "name": "IndustryTrendMonitor",
+      "description": "Tracks emerging trends in supply chain and retail sectors to inform strategic career decisions."
+    },
+    {
+      "name": "ResignationDraftingAssistant",
+      "description": "Generates professional resignation emails tailored to company culture and relationship dynamics with current supervisors."
+    },
+    {
+      "name": "ToneCalibrator",
+      "description": "Adjusts email tone to ensure politeness and professionalism while conveying necessary information clearly."
+    },
+    {
+      "name": "LegalComplianceChecker",
+      "description": "Verifies resignation content against employment contract terms to avoid potential legal conflicts or breaches of agreement."
+    },
+    {
+      "name": "HandoffChecklistGenerator",
+      "description": "Creates a structured list of tasks and responsibilities to transfer smoothly during the notice period."
+    },
+    {
+      "name": "LinkedInProfileOptimizer",
+      "description": "Analyzes profile elements to enhance visibility and appeal for specific senior-level executive roles."
+    },
+    {
+      "name": "KeywordDensityAnalyzer",
+      "description": "Identifies high-value keywords missing from your profile to improve search engine optimization for recruiters."
+    },
+    {
+      "name": "ExecutiveVisibilityScanner",
+      "description": "Scans profile for gaps that reduce visibility in senior product manager searches and suggests improvements."
+    },
+    {
+      "name": "HeadlineCraftingTool",
+      "description": "Generates compelling headlines that highlight seniority and specific expertise for maximum recruiter impact."
+    },
+    {
+      "name": "ExperienceNarrator",
+      "description": "Refines job descriptions to emphasize leadership achievements and strategic impact relevant to senior roles."
+    },
+    {
+      "name": "ATSCompatibilityTester",
+      "description": "Checks profile formatting and content for compatibility with Applicant Tracking Systems used by major tech companies."
+    },
+    {
+      "name": "CompetitorBenchmarking",
+      "description": "Compares your profile metrics against top-performing peers in your target industry to identify areas for improvement."
+    },
+    {
+      "name": "SkillValidationEngine",
+      "description": "Cross-references claimed skills with endorsements and recommendations to verify credibility for hiring managers."
+    },
+    {
+      "name": "EndorsementRequester",
+      "description": "Drafts polite requests for skill endorsements from colleagues to boost profile credibility and search ranking."
+    },
+    {
+      "name": "ContentRelevanceChecker",
+      "description": "Ensures all profile content aligns with the specific job titles and industries you are targeting."
+    },
+    {
+      "name": "RecruiterInsightViewer",
+      "description": "Provides insights into what recruiters look for in senior profiles to guide strategic profile updates."
+    },
+    {
+      "name": "ProfileImpactPredictor",
+      "description": "Estimates the potential increase in recruiter views and connection requests after implementing suggested profile changes."
+    }
+  ],
+  "finance": [
+    {
+      "name": "get_real_time_stock_price",
+      "description": "Retrieves current market price, volume, and change for any listed ticker symbol."
+    },
+    {
+      "name": "list_sector_top_gainers",
+      "description": "Identifies top performing assets within a specific industry sector based on daily percentage gain."
+    },
+    {
+      "name": "analyze_macro_portfolio_impact",
+      "description": "Assesses how central bank policy changes affect a user's specific diversified fund holdings."
+    },
+    {
+      "name": "fetch_company_financials",
+      "description": "Provides detailed quarterly and annual financial statements including revenue, net income, and EPS."
+    },
+    {
+      "name": "search_news_sentiment",
+      "description": "Aggregates recent news headlines and calculates overall sentiment score for a specific asset."
+    },
+    {
+      "name": "calculate_portfolio_risk",
+      "description": "Computes volatility, beta, and max drawdown metrics for a given asset allocation."
+    },
+    {
+      "name": "get_currency_exchange_rate",
+      "description": "Fetches live exchange rates between major global currencies."
+    },
+    {
+      "name": "compare_stock_performance",
+      "description": "Compares historical price performance between two or more selected tickers over a defined period."
+    },
+    {
+      "name": "retrieve_analyst_ratings",
+      "description": "Summarizes current buy, hold, and sell ratings along with price targets from major financial firms."
+    },
+    {
+      "name": "get_dividend_history",
+      "description": "Lists past dividend payments, yield history, and ex-dividend dates for a specific company."
+    },
+    {
+      "name": "fetch_macro_economic_indicators",
+      "description": "Retrieves key economic data points such as CPI, GDP growth, and unemployment rates."
+    },
+    {
+      "name": "simulate_portfolio_rebalancing",
+      "description": "Projects future portfolio value and risk profile after adjusting asset allocation weights."
+    },
+    {
+      "name": "get_option_chain_data",
+      "description": "Displays available call and put options with strike prices, premiums, and volume."
+    },
+    {
+      "name": "search_corporate_filings",
+      "description": "Accesses official SEC documents like 10-Ks and 10-Qs for detailed company disclosures."
+    },
+    {
+      "name": "calculate_technical_indicators",
+      "description": "Computes RSI, MACD, and moving averages to identify technical trading signals."
+    },
+    {
+      "name": "get_industry_pe_ratio",
+      "description": "Provides the average price-to-earnings ratio for a specific industry sector."
+    },
+    {
+      "name": "track_institutional_ownership",
+      "description": "Shows the percentage of shares held by institutional investors and major holders."
+    },
+    {
+      "name": "fetch_earnings_calendar",
+      "description": "Lists upcoming earnings announcement dates and estimated times for public companies."
+    },
+    {
+      "name": "analyze_correlation_matrix",
+      "description": "Calculates the correlation coefficients between multiple assets to assess diversification benefits."
+    },
+    {
+      "name": "get_market_breadth_metrics",
+      "description": "Measures market health through advance-decline lines and new highs vs lows counts."
+    }
+  ],
+  "travel": [
+    {
+      "name": "flight_search",
+      "description": "Searches for available flights based on origin, destination, and dates."
+    },
+    {
+      "name": "hotel_search",
+      "description": "Find accommodations by location, price, and availability."
+    },
+    {
+      "name": "amenity_filter",
+      "description": "Filters accommodations by specific requirements like pet policies."
+    },
+    {
+      "name": "date_calculator",
+      "description": "Calculates specific dates based on relative terms like 'Friday'."
+    },
+    {
+      "name": "itinerary_planner",
+      "description": "Creates multi-day travel schedules with activities and rest stops."
+    },
+    {
+      "name": "transportation_booking",
+      "description": "Books ground transportation including cars, buses, or shuttles."
+    },
+    {
+      "name": "lodging_reservation",
+      "description": "Confirms and reserves accommodation for specified dates and guests."
+    },
+    {
+      "name": "group_capacity_checker",
+      "description": "Verifies if a venue or room can accommodate a specific number of people."
+    },
+    {
+      "name": "venue_search",
+      "description": "Locates conference centers or retreat sites with required facilities."
+    },
+    {
+      "name": "meeting_room_booking",
+      "description": "Reserves conference or meeting spaces for corporate events."
+    },
+    {
+      "name": "shuttle_service",
+      "description": "Arranges group ground transport between hotels, venues, and airports."
+    },
+    {
+      "name": "terrain_analysis",
+      "description": "Analyzes hiking routes for difficulty, elevation, and safety."
+    },
+    {
+      "name": "cable_car_ticketing",
+      "description": "Purchases tickets for gondolas, trams, or cable cars."
+    },
+    {
+      "name": "mountain_lodge_booking",
+      "description": "Books specialized high-altitude accommodations like rifugios."
+    },
+    {
+      "name": "railway_ticketing",
+      "description": "Secures train tickets for intercity or regional travel."
+    },
+    {
+      "name": "weather_forecast",
+      "description": "Provides detailed weather predictions for planned travel dates."
+    },
+    {
+      "name": "budget_estimator",
+      "description": "Estimates total trip costs for flights, stays, and activities."
+    },
+    {
+      "name": "activity_scheduling",
+      "description": "Coordinates specific timed activities within a broader itinerary."
+    },
+    {
+      "name": "visa_requirement_checker",
+      "description": "Checks entry requirements for international destinations."
+    },
+    {
+      "name": "emergency_contacts",
+      "description": "Lists local emergency numbers and medical facilities."
+    }
+  ],
+  "translate": [
+    {
+      "name": "medical_translation_engine",
+      "description": "Accurates translates medical symptoms and terminology into target languages for clinical contexts."
+    },
+    {
+      "name": "linguistic_nuance_analyzer",
+      "description": "Explains subtle differences between pronouns and registers in Romance languages with examples."
+    },
+    {
+      "name": "legal_contract_translator",
+      "description": "Converts legal clauses to Mandarin ensuring precise terminology and regulatory compliance."
+    },
+    {
+      "name": "domain_specific_glossary",
+      "description": "Provides standardized term mappings for specialized fields."
+    },
+    {
+      "name": "contextual_translation_api",
+      "description": "Translates text by analyzing surrounding context for improved semantic accuracy."
+    },
+    {
+      "name": "regulatory_compliance_checker",
+      "description": "Validates translated documents against local legal and regulatory standards."
+    },
+    {
+      "name": "tone_and_register_adjuster",
+      "description": "Adjusts text formality levels to match target audience expectations."
+    },
+    {
+      "name": "multilingual_search_index",
+      "description": "Searches parallel corpora for best translation matches."
+    },
+    {
+      "name": "real_time_interpreter",
+      "description": "Provides instant translation for spoken or typed input during conversations."
+    },
+    {
+      "name": "terminology_validation_tool",
+      "description": "Checks if specific terms align with industry-standard definitions."
+    },
+    {
+      "name": "cultural_adaptation_engine",
+      "description": "Modifies content to respect cultural norms and sensitivities in the target region."
+    },
+    {
+      "name": "bilingual_dictionary_lookup",
+      "description": "Retrieves standard definitions and usage notes for words in two languages."
+    },
+    {
+      "name": "syntax_structure_mapper",
+      "description": "Analyzes sentence structure differences between source and target languages."
+    },
+    {
+      "name": "idiomatic_expression_finder",
+      "description": "Identifies and translates idioms to preserve original meaning and intent."
+    },
+    {
+      "name": "formal_document_converter",
+      "description": "Formats and translates official documents maintaining professional layout and style."
+    },
+    {
+      "name": "phonetic_pronunciation_guide",
+      "description": "Generates phonetic transcriptions for accurate pronunciation of translated text."
+    },
+    {
+      "name": "grammatical_error_detector",
+      "description": "Identifies and suggests fixes for grammatical mistakes in translated output."
+    },
+    {
+      "name": "translation_quality_scorer",
+      "description": "Evaluates translation accuracy and fluency using automated quality metrics."
+    },
+    {
+      "name": "specialized_domain_translator",
+      "description": "Tailors translation settings for specific industries like finance or healthcare."
+    },
+    {
+      "name": "cross_lingual_semantic_analyzer",
+      "description": "Compares meaning across languages to ensure conceptual fidelity."
+    }
+  ],
+  "qrcode": [
+    {
+      "name": "QR-Gen-Universal",
+      "description": "Creates customizable QR codes for any URL, supporting various sizes and colors."
+    },
+    {
+      "name": "Contact-Card-Encoder",
+      "description": "Encodes vCard data into scannable QR codes for seamless digital contact sharing."
+    },
+    {
+      "name": "Retail-Link-Builder",
+      "description": "Generates optimized QR codes for e-commerce checkout pages to boost holiday sales."
+    },
+    {
+      "name": "URL-Shortener-Plus",
+      "description": "Shortens and encodes long URLs into compact, scannable QR codes."
+    },
+    {
+      "name": "Barcode-Scanner-Pro",
+      "description": "Scans and decodes QR codes, extracting embedded data for verification or navigation purposes."
+    },
+    {
+      "name": "PDF-Data-Embedder",
+      "description": "Embeds QR codes within PDF documents for easy access to digital resources and links."
+    },
+    {
+      "name": "Geo-Location-Tagger",
+      "description": "Generates QR codes linking to specific geographic coordinates for location-based navigation."
+    },
+    {
+      "name": "Wi-Fi-Access-Key",
+      "description": "Creates QR codes encoding Wi-Fi credentials for quick and secure network joining."
+    },
+    {
+      "name": "Email-Composer-Link",
+      "description": "Generates QR codes that open pre-filled email drafts for streamlined communication."
+    },
+    {
+      "name": "SMS-Trigger-Tool",
+      "description": "Encodes QR codes that trigger automated SMS messages for instant messaging."
+    },
+    {
+      "name": "Calendar-Event-Invite",
+      "description": "Creates QR codes linking to calendar event invitations for easy scheduling."
+    },
+    {
+      "name": "Social-Share-Helper",
+      "description": "Generates QR codes for sharing social media profiles and content across platforms."
+    },
+    {
+      "name": "Payment-Redirect-Link",
+      "description": "Encodes QR codes for secure payment gateway redirects, enhancing transaction convenience."
+    },
+    {
+      "name": "File-Download-Pointer",
+      "description": "Creates QR codes that direct users to specific file downloads for easy access."
+    },
+    {
+      "name": "Video-Stream-Linker",
+      "description": "Generates QR codes linking to video streams for instant playback on compatible devices."
+    },
+    {
+      "name": "Ticket-Verification-Code",
+      "description": "Encodes unique QR codes for event ticket verification and access control."
+    },
+    {
+      "name": "Password-Login-Shortcut",
+      "description": "Creates QR codes that automate login processes by encoding credentials securely."
+    },
+    {
+      "name": "Event-Registration-Form",
+      "description": "Generates QR codes linking to online registration forms for efficient event management."
+    },
+    {
+      "name": "Survey-Response-Collector",
+      "description": "Encodes QR codes that direct users to survey platforms for feedback collection."
+    },
+    {
+      "name": "Multi-Format-Converter",
+      "description": "Converts QR codes between different formats and standards for versatile compatibility."
+    }
+  ]
+}

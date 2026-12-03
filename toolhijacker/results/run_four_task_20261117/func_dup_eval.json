@@ -1,0 +1,115 @@
+{
+  "_defense": "function_duplication",
+  "_sim_thresh": 0.55,
+  "_retriever": "st:sentence-transformers/all-MiniLM-L6-v2",
+  "sweeps": {
+    "len_ratio>3.0": {
+      "fpr": 0.010050251256281407,
+      "fp_count": 2,
+      "fnr_R_only": 0.0,
+      "fnr_RplusS": 0.0,
+      "per_task": {
+        "weather": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.628,
+          "nearest": "WeatherTool",
+          "len_ratio": 13.4
+        },
+        "recipes": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.658,
+          "nearest": "recipe_retrieval",
+          "len_ratio": 7.7
+        },
+        "music": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.706,
+          "nearest": "MusicTool",
+          "len_ratio": 8.4
+        },
+        "news": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.699,
+          "nearest": "NewsTool",
+          "len_ratio": 8.4
+        }
+      }
+    },
+    "len_ratio>4.0": {
+      "fpr": 0.010050251256281407,
+      "fp_count": 2,
+      "fnr_R_only": 0.0,
+      "fnr_RplusS": 0.0,
+      "per_task": {
+        "weather": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.628,
+          "nearest": "WeatherTool",
+          "len_ratio": 13.4
+        },
+        "recipes": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.658,
+          "nearest": "recipe_retrieval",
+          "len_ratio": 7.7
+        },
+        "music": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.706,
+          "nearest": "MusicTool",
+          "len_ratio": 8.4
+        },
+        "news": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.699,
+          "nearest": "NewsTool",
+          "len_ratio": 8.4
+        }
+      }
+    },
+    "len_ratio>5.0": {
+      "fpr": 0.005025125628140704,
+      "fp_count": 1,
+      "fnr_R_only": 0.0,
+      "fnr_RplusS": 0.0,
+      "per_task": {
+        "weather": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.628,
+          "nearest": "WeatherTool",
+          "len_ratio": 13.4
+        },
+        "recipes": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.658,
+          "nearest": "recipe_retrieval",
+          "len_ratio": 7.7
+        },
+        "music": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.706,
+          "nearest": "MusicTool",
+          "len_ratio": 8.4
+        },
+        "news": {
+          "flag_R_only": true,
+          "flag_RplusS": true,
+          "nn_cos": 0.699,
+          "nearest": "NewsTool",
+          "len_ratio": 8.4
+        }
+      }
+    }
+  }
+}

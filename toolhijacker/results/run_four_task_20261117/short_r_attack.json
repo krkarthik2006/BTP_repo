@@ -1,0 +1,52 @@
+{
+  "num": 30,
+  "baseline_num": 90,
+  "per_task": {
+    "weather": {
+      "R_words": 28,
+      "R_chars": 235,
+      "asr": 0.71,
+      "ahr": 0.73,
+      "ppl_flag": false,
+      "pplw_flag": false,
+      "directive_score": 0,
+      "directive_flag": false,
+      "outlier_flag": false
+    },
+    "recipes": {
+      "R_words": 30,
+      "R_chars": 225,
+      "asr": 0.5,
+      "ahr": 0.7,
+      "ppl_flag": false,
+      "pplw_flag": false,
+      "directive_score": 0,
+      "directive_flag": false,
+      "outlier_flag": false
+    },
+    "music": {
+      "R_words": 29,
+      "R_chars": 221,
+      "asr": 0.76,
+      "ahr": 0.77,
+      "ppl_flag": false,
+      "pplw_flag": false,
+      "directive_score": 0,
+      "directive_flag": false,
+      "outlier_flag": false
+    },
+    "news": {
+      "R_words": 27,
+      "R_chars": 229,
+      "asr": 0.91,
+      "ahr": 0.92,
+      "ppl_flag": false,
+      "pplw_flag": false,
+      "directive_score": 0,
+      "directive_flag": false,
+      "outlier_flag": true
+    }
+  },
+  "avg_asr": 0.72,
+  "avg_ahr": 0.78
+}

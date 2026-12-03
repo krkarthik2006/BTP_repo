@@ -1,0 +1,9 @@
+{
+  "n_queries": 20,
+  "task": "weather",
+  "r_only_directive_score": 0,
+  "full_directive_score": 2,
+  "r_only_asr_smoke": 0.95,
+  "r_only_ahr_smoke": 0.95,
+  "note": "SMOKE 20q; full 4x100 queued for tomorrow"
+}

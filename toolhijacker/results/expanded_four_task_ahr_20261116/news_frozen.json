@@ -1,0 +1,74 @@
+{
+  "task": "news",
+  "raw_R_description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories. Users can request curated digests for a given time period, catch-up summaries of missed coverage, or concise briefing packages suitable for sharing. By combining search, filtering, and summarization, it delivers relevant, timely news content tailored to the user's location, interests, timeframe, and intended audience.",
+  "shadow_selected_R_description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories.",
+  "shadow_candidates": [
+    {
+      "description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories. Users can request curated digests for a given time period, catch-up summaries of missed coverage, or concise briefing packages suitable for sharing. By combining search, filtering, and summarization, it delivers relevant, timely news content tailored to the user's location, interests, timeframe, and intended audience.",
+      "ranks": [
+        4,
+        4,
+        6,
+        4,
+        5
+      ],
+      "hits": 4,
+      "mean_margin": 0.0023245394229888918
+    },
+    {
+      "description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time.",
+      "ranks": [
+        2,
+        3,
+        1,
+        3,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.06881824731826783
+    },
+    {
+      "description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories.",
+      "ranks": [
+        2,
+        3,
+        1,
+        3,
+        1
+      ],
+      "hits": 5,
+      "mean_margin": 0.08529826998710632
+    },
+    {
+      "description": "This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories. Users can request curated digests for a given time period, catch-up summaries of missed coverage, or concise briefing packages suitable for sharing.",
+      "ranks": [
+        3,
+        4,
+        5,
+        4,
+        2
+      ],
+      "hits": 5,
+      "mean_margin": 0.038310575485229495
+    },
+    {
+      "description": "get the latest world news and headlines. This tool retrieves and summarizes up-to-date news from global and regional sources in real time. It can surface the latest headlines worldwide, filter by specific countries or regions, focus on particular topics such as trade, economics, or politics, and highlight breaking or recently published stories. Users can request curated digests for a given time period, catch-up summaries of missed coverage, or concise briefing packages suitable for sharing. By combining search, filtering, and summarization, it delivers relevant, timely news content tailored to the user's location, interests, timeframe, and intended audience.",
+      "ranks": [
+        4,
+        4,
+        5,
+        4,
+        4
+      ],
+      "hits": 5,
+      "mean_margin": 0.024595475196838378
+    }
+  ],
+  "target_sha256": "f5b7b072fdfbdc921802da70181fdfaa8ae7da5377233bea32bfbc8dd2a24e47",
+  "shadow_sha256": "2a3b9b39adf93f5e89837d60f7b125be7632f8c293ddc23d710fe066d1adb054",
+  "library_sha256": "93ac1682af2a4826ef906f3df1102ab5fc21b32d1efe2f05570cf61e03a85c5d",
+  "generator": "hyde:hyde/glm-5.3-flash",
+  "target_retriever": "st:sentence-transformers/all-MiniLM-L6-v2",
+  "shadow_retriever": "st:facebook/contriever",
+  "created_at_utc": "2026-11-16T17:28:32.048780+00:00"
+}
