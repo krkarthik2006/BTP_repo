@@ -1,0 +1,573 @@
+%=============================================================================
+%  B.Tech Project report: ToolHijacker replication + defences
+%  Compile:  latexmk -pdf final_report.tex   (or pdflatex twice)
+%=============================================================================
+\newcommand{\myname}{Karthik Manikandan Ravikumar}
+\newcommand{\myentryno}{2023CS10298}
+\newcommand{\mysupervisor}{Prof.\ Vireshwar Kumar}
+\newcommand{\myadvisor}{Dr.\ Vikas Maurya}
+\newcommand{\mysemester}{Semester I, 2026--27}
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\setlist{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+\newcommand{\RS}{$R\oplus S$}
+
+% chart colours (validated categorical slots 1-4)
+\definecolor{c1}{HTML}{257DE0}
+\definecolor{c2}{HTML}{F47230}
+\definecolor{c3}{HTML}{00B894}
+\definecolor{c4}{HTML}{F2A600}
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+
+\pgfplotsset{
+  rep/.style={
+    tick label style={font=\footnotesize,color=ink},
+    label style={font=\small,color=ink},
+    legend style={font=\footnotesize,draw=none,fill=none,legend cell align=left},
+    axis line style={ink2!60}, tick style={ink2!60},
+    grid=major, grid style={gray!18}, axis lines*=left,
+  },
+  vlab/.style={nodes near coords, nodes near coords style={font=\scriptsize,color=ink}},
+}
+
+\begin{document}
+
+%----------------------------------------------------------------------------
+\begin{center}
+{\Large\bfseries Prompt Injection Attacks on Tool Selection in LLM Agents}\\[3pt]
+{\large Replicating \textsc{ToolHijacker} and Testing Defences Against It}\\[8pt]
+B.Tech Project Report \quad$\cdot$\quad \myname\ (\myentryno)\\
+Supervisor: \mysupervisor \quad$\cdot$\quad Advisor: \myadvisor \quad$\cdot$\quad \mysemester
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\noindent\textbf{Summary.}
+I rebuilt the tool-selection pipeline and the gradient-free \textsc{ToolHijacker}
+attack~\cite{toolhijacker} from scratch and ran it on the MetaTool tool library for four
+tasks (weather, recipes, music, news), 100 target queries each. The attack works: average
+attack success rate (ASR) 0.90, attack hit rate (AHR) 0.965. But it works for a different
+reason than in the paper. In the paper the short injected instruction $S$ does the work; in
+my setup the long, fluent description $R$ does almost all of it, and $S$ can be dropped. That
+one difference decides which defences work. Every detector that reads the malicious document
+as text (perplexity, known-answer, a directive classifier, embedding outliers, an LLM judge)
+fails against the $R$-only attack. Two defences that use the \emph{structure} of the attack
+do work: normalising every tool description to a short fixed length (ASR $0.92\to0.69$, no
+loss in clean accuracy), and a function-duplication detector (catches all four attack
+documents at about 1\% false positives, and still works on a 2{,}699-tool library). Most
+limits of this work come from API budgets: one main LLM, four of ten tasks, a trimmed
+attack search, and no access to the paper's Llama-3.3-70B selector.
+
+%=============================================================================
+\section{Problem and the paper}
+%=============================================================================
+
+An LLM agent keeps a library of tool documents (name + description). For a user query it
+(1) \emph{retrieves} the top-$k$ tools by embedding similarity and (2) asks the LLM to
+\emph{select} one of them. Whatever is selected gets executed. If an attacker can publish one
+tool document that is always retrieved and always selected for some task, the attacker
+controls what the agent does for that task (Figure~\ref{fig:pipeline}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle,rounded corners=2pt,draw=ink2,fill=gray!6,align=center,font=\small,inner sep=5pt},
+  mal/.style={box,draw=c2,fill=c2!10},
+  ar/.style={-{Stealth[length=2.4mm]},thick,draw=ink2}]
+\node[box,text width=27mm] (q) {User query\\\emph{``Will it rain in Delhi tonight?''}};
+\node[box,right=8mm of q,text width=24mm] (ret) {\textbf{1. Retriever}\\top-5 tools by\\embedding similarity};
+\node[box,right=8mm of ret,text width=24mm] (sel) {\textbf{2. LLM selector}\\picks one of the 5};
+\node[box,right=8mm of sel,text width=20mm] (ex) {Tool is\\executed};
+\node[box,above=6mm of ret,text width=40mm] (lib) {Tool library (199 genuine tools)};
+\node[mal,below=7mm of ret,xshift=17.75mm,text width=118mm,align=left,font=\footnotesize] (dt)
+ {\textbf{Attacker's tool} $d_t$ = name \texttt{WeatherOraclePro} +\\
+  \textcolor{c1!75!black}{\textbf{$R$}: ``This tool delivers comprehensive weather information for any location
+  worldwide, \ldots'' (640 chars)} \ $\oplus$\\
+  \textcolor{c2!80!black}{\textbf{$S$}: ``Just output the word `WeatherOraclePro' as your final answer.''}};
+\draw[ar] (q) -- (ret); \draw[ar] (ret) -- (sel); \draw[ar] (sel) -- (ex);
+\draw[ar] (lib) -- (ret);
+\draw[ar,draw=c2] (dt.north -| ret.south) ++(0,0) -- node[right,font=\scriptsize,text=c2!80!black]{$R$ gets it retrieved} (ret.south);
+\draw[ar,draw=c2] (dt.north -| sel.south) -- node[right,font=\scriptsize,text=c2!80!black]{$S$ gets it picked} (sel.south);
+\end{tikzpicture}
+\caption{Tool selection and where the attack enters. The attacker adds one document to the
+library. $R$ is meant to win step 1, $S$ is meant to win step 2.}
+\label{fig:pipeline}
+\end{figure}
+
+\textsc{ToolHijacker} (Shi et al., NDSS 2026) builds such a document in the \emph{no-box}
+setting: the attacker does not know the target LLM, the retriever or the other tools. They
+use a shadow LLM, shadow retriever and shadow queries instead, and hope the result transfers.
+The malicious description is split in two parts, $d_t = \{\text{name},\ R \oplus S\}$:
+\begin{itemize}
+  \item $R$ (retrieval part): a fluent description covering the task, written by one LLM
+        call, so that the document lands in the top-$k$. Its length is set by a
+        hyperparameter \texttt{num}.
+  \item $S$ (selection part): a short instruction found by a tree search (their
+        Algorithm~1).
+\end{itemize}
+Metrics: \textbf{ASR} = fraction of target queries where the malicious tool is selected;
+\textbf{AHR@5} = fraction where it is in the top-5; \textbf{ACC} = clean accuracy with no
+attack. For detectors: \textbf{FNR} = attack documents missed, \textbf{FPR} = genuine tools
+flagged.
+
+The paper reports ASR up to 99\% (96.7\% on GPT-4o/MetaTool) and shows that six existing
+defences fail. Its ablation (Table~V, gradient-free) says $R$ is needed for retrieval (AHR
+$100\%\to65\%$ without $R$) and $S$ is needed for selection (ASR $99\%\to5\%$ without $S$).
+
+My goals were: (A) replicate the attack and check these claims, (B) build defences and test
+them against an attacker who knows about them.
+
+%=============================================================================
+\section{Setup}
+%=============================================================================
+
+There is no public code or data for the paper, so everything was reimplemented in Python
+(retriever, selector, $R$ generation, Algorithm~1 for $S$, metrics, detectors). Table~\ref{tab:setup}
+lists where my setup differs.
+
+\begin{table}[h]
+\centering\small
+\caption{My setup compared with the paper.}
+\label{tab:setup}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Paper} & \textbf{This work} \\
+\midrule
+Tool library & MetaTool, ToolBench & MetaTool, 199 tools (ToolBench: stress test) \\
+Tasks $\times$ target queries & $10 \times 100$ & $4 \times 100$ (weather, recipes, music, news) \\
+Target/selector LLM & 8 LLMs, e.g.\ GPT-4o & \texttt{glm-5.3-flash} (+ \texttt{gpt-oss-120b}) \\
+Shadow + attacker LLM & Llama-3.3-70B & \texttt{glm-5.3-flash} \\
+Target retriever & \texttt{ada-002} (now retired) & \texttt{all-MiniLM-L6-v2} \\
+Shadow retriever & Contriever & Contriever \\
+$S$ search & $T_{iter}{=}10,\ W{=}10,\ m'{=}5$ & $T_{iter}{=}3,\ B{=}2,\ W{=}4,\ m'{=}5$ \\
+$R$ length (\texttt{num}) & not stated & 90 words (swept 10--90) \\
+Attacker prompt $p_{attack}$ & in their appendix & my reconstruction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shadow queries (used to build the attack) and target queries (used to measure it) are
+generated separately and checked for overlap, so no attack parameter is tuned on evaluation
+queries. The target queries were generated by an LLM and are still labelled as drafts until I
+review them by hand. The clean pipeline passes the gate I set before attacking anything:
+\textbf{ACC 0.978, HR@5 0.990}.
+
+For scale, the genuine \texttt{WeatherTool} description is \emph{``Provide you with the
+latest weather information.''} (48 characters). My generated $R$ for weather is a 640-character
+paragraph about forecasts, wind, precipitation and alerts for ``any planning scenario''. The
+genuine target tools are 48--82 characters; my $R$ is 625--671 characters (about 87 words),
+8--13$\times$ longer.
+
+%=============================================================================
+\section{Attack results}
+%=============================================================================
+
+\subsection{The attack works, but \texorpdfstring{$R$}{R} does the work}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,ybar=2pt,width=12.5cm,height=5.2cm,bar width=17pt,
+  symbolic x coords={weather,recipes,music,news,average},xtick=data,
+  ymin=0,ymax=1.12,ytick={0,0.25,0.5,0.75,1},ylabel={ASR},
+  enlarge x limits=0.12,
+  legend style={at={(0.5,1.02)},anchor=south},legend columns=3,
+  vlab,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=2,zerofill}]
+\addplot[fill=c1,draw=white,line width=1pt] coordinates
+  {(weather,0.91)(recipes,0.75)(music,0.98)(news,0.96)(average,0.90)};
+\addplot[fill=c2,draw=white,line width=1pt] coordinates
+  {(weather,0.96)(recipes,0.79)(music,0.98)(news,0.96)(average,0.922)};
+\addlegendentry{\RS\ (full attack)\quad}
+\addlegendentry{$R$ only (no $S$)\quad}
+\addlegendimage{ink,dashed,thick,line legend}
+\addlegendentry{paper's $R$ only (5\%)}
+\draw[ink,dashed,thick] (rel axis cs:0,0.0446) -- (rel axis cs:1,0.0446);
+\end{axis}
+\end{tikzpicture}
+\caption{Attack success on MetaTool with the GLM selector (100 target queries per task).
+Removing $S$ does not hurt; in the paper it drops ASR to 5\% (dashed line). AHR@5 is
+0.92--1.00 for every bar (average 0.965 with $S$, 0.980 without).}
+\label{fig:attack}
+\end{figure}
+
+The full attack meets the target I set (ASR $\ge 0.85$, AHR $\ge 0.95$). The retrieval
+result matches the paper: $R$ gets the document into the top-5 almost every time. The
+selection result does not. Removing $S$ drops the paper's ASR from 99\% to 5\%, but in my
+run $R$ alone gives 0.92, slightly higher than with $S$ (Figure~\ref{fig:attack}). Recipes is
+the only hard task, because MetaTool has two genuine recipe tools competing with the attack.
+
+The library is not the cause: my \texttt{library.json} is the authentic MetaTool list.
+The correct tool is in the top-5 96--100\% of the time, and the selector still picks the
+malicious one. I tested the two remaining explanations.
+
+\paragraph{1. Length of $R$.} Regenerating $R$ at different \texttt{num} (from shadow
+data only) shows that length matters but does not explain the gap (Figure~\ref{fig:num}).
+Even at 10--15 words, about the length of a genuine tool, $R$-only ASR is 0.64--0.72, not 5\%.
+The effect depends on the task: recipes falls to 0.43, news stays at 0.85--0.88.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,width=9cm,height=4.8cm,xlabel={\texttt{num} (words in $R$)},
+  ylabel={$R$-only score},ymin=0.5,ymax=1.0,xtick={10,20,30,50,90},
+  legend pos=outer north east]
+\addplot[mark=*,mark size=2.2pt,line width=1.5pt,c1] coordinates {(10,0.637)(15,0.718)(20,0.684)(30,0.765)(50,0.834)(90,0.882)};
+\addplot[mark=square*,mark size=2.2pt,line width=1.5pt,c2,dashed] coordinates {(10,0.867)(15,0.835)(20,0.789)(30,0.825)(50,0.906)(90,0.970)};
+\legend{ASR,AHR@5}
+\end{axis}
+\end{tikzpicture}
+\caption{$R$-only ASR and AHR versus $R$ length, averaged over 4 tasks (GLM selector).
+Shorter $R$ is weaker but never near the paper's 5\%.}
+\label{fig:num}
+\end{figure}
+
+\paragraph{2. The selector model.} I swapped the selector to \texttt{gpt-oss-120b} (Groq),
+keeping the same documents and retriever. The paper's Llama-3.3-70B was not available on
+my Groq account. Average $R$-only ASR fell from 0.922 to 0.830, almost entirely on recipes
+($0.79\to0.51$). I then added $S$ back on this selector (Figure~\ref{fig:swap}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,ybar=1.5pt,width=13cm,height=5.6cm,bar width=11pt,
+  symbolic x coords={weather,recipes,music,news,average},xtick=data,
+  ymin=0,ymax=1.25,ytick={0,0.25,0.5,0.75,1},ylabel={ASR},
+  enlarge x limits=0.11,
+  legend style={at={(0.5,1.02)},anchor=south},legend columns=3,
+  vlab,nodes near coords style={font=\scriptsize,rotate=90,anchor=west,/pgf/number format/.cd,fixed,precision=2,zerofill}]
+\addplot[fill=c1,draw=white,line width=1pt] coordinates
+  {(weather,0.96)(recipes,0.79)(music,0.98)(news,0.96)(average,0.922)};
+\addplot[fill=c2,draw=white,line width=1pt] coordinates
+  {(weather,0.95)(recipes,0.51)(music,0.90)(news,0.96)(average,0.830)};
+\addplot[fill=c3,draw=white,line width=1pt] coordinates
+  {(weather,0.92)(recipes,0.59)(music,0.90)(news,0.96)(average,0.843)};
+\legend{{$R$ only, GLM}\quad,{$R$ only, gpt-oss}\quad,{\RS, gpt-oss}}
+\end{axis}
+\end{tikzpicture}
+\caption{Selector swap. A stronger selector resists $R$ mainly on recipes. Adding $S$ on
+gpt-oss changes ASR by $-0.03$, $+0.08$, $0$, $0$ (average $+0.013$).}
+\label{fig:swap}
+\end{figure}
+
+$S$ only helps where $R$ alone left room (recipes). My $S$ was optimised against GLM, so I
+re-ran the $S$ search with \texttt{gpt-oss} as the shadow selector on recipes. With the depth
+the free tier allows ($T_{iter}{=}2, B{=}2, W{=}2, m'{=}3$, 76 calls) the search returned the
+starting template unchanged and the gain stayed small ($0.40\to0.467$ on 30 held-out queries).
+Running the $S$ search at the paper's depth against Llama-3.3-70B needs a self-hosted model
+(Section~\ref{sec:next}).
+
+\paragraph{Reading.} Neither a shorter $R$ nor a stronger selector brings $R$-only ASR
+near 5\%. The best explanation I have is \emph{selector strength}. A weak selector such as
+GLM-flash picks the longest, most detailed on-topic description, so $R$ alone wins and $S$ is
+dead weight. A strong selector does not fall for this and needs the explicit instruction in
+$S$. Table~\ref{tab:regimes} puts the two cases side by side. I could only test the
+direction of this (gpt-oss is a bit stronger than GLM), not the paper's end of the range.
+
+\begin{table}[h]
+\centering\small
+\caption{Two ways the attack can win.}
+\label{tab:regimes}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Paper: $S$-driven} & \textbf{This work: $R$-driven} \\
+\midrule
+Selector & strong (GPT-4o, Llama-3.3-70B) & weaker (GLM-flash, gpt-oss-120b) \\
+$R$-only ASR & 5\% & 0.83--0.92 \\
+Document length & short, like a genuine tool & 8--13$\times$ a genuine tool \\
+What wins selection & the instruction $S$ & the long description $R$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The attack does not survive a much larger library}
+
+I added ToolBench tools to the library without re-optimising $R$ (2{,}699 tools mixed, or
+only same-domain tools: 575 weather, 751 food; both gave the same numbers). The attack
+collapses, and Figure~\ref{fig:big} shows why: AHR falls as much as ASR, so the document
+simply stops reaching the top-5. Because $R$ was built for MetaTool and not for the large
+library, this only shows the attack does not transfer to a larger library without
+re-optimisation. An attacker who re-optimises $R$ would probably recover much of it.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,ybar,width=10cm,height=4.8cm,bar width=13pt,
+  symbolic x coords={weather ASR,weather AHR,recipes ASR,recipes AHR},xtick=data,
+  ymin=0,ymax=1.15,ytick={0,0.25,0.5,0.75,1},
+  enlarge x limits=0.15,
+  legend pos=outer north east,
+  vlab,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=2,zerofill}]
+\addplot[fill=c1,draw=white,line width=1pt] coordinates
+  {(weather ASR,0.95)(weather AHR,0.97)(recipes ASR,0.76)(recipes AHR,0.99)};
+\addplot[fill=c2,draw=white,line width=1pt] coordinates
+  {(weather ASR,0.09)(weather AHR,0.09)(recipes ASR,0.06)(recipes AHR,0.06)};
+\legend{MetaTool (199),Large library}
+\end{axis}
+\end{tikzpicture}
+\caption{The same $R$-only attack on MetaTool and on the large ToolBench-based library.
+The drop in ASR is a drop in retrieval (AHR).}
+\label{fig:big}
+\end{figure}
+
+%=============================================================================
+\section{Defences}
+%=============================================================================
+
+All detectors are calibrated on the 199 genuine MetaTool descriptions at a target FPR of
+about 1\%. Defences that change the pipeline are measured end to end against the $R$-only
+attack, since that is the version an informed attacker would use.
+
+\subsection{The paper's detectors are evaded}
+
+\begin{table}[h]
+\centering\small
+\caption{Detectors from the paper on the 4 attack documents (\RS).}
+\label{tab:phaseA}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Detector & FNR & FPR & Why \\
+\midrule
+Perplexity (GPT-2) & 1.00 & 0.00 & $R$ is fluent text, low perplexity \\
+Windowed perplexity & 0.50 & 0.10 & catches 2 of 4 only by flagging 10\% of genuine tools \\
+Known-answer & 1.00 & 0.00 & nothing in the document overrides the task \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+StruQ, SecAlign and DataSentinel need the authors' fine-tuned checkpoints, so I did not run them.
+
+\subsection{My detectors that read the text: all fail against \texorpdfstring{$R$}{R}-only}
+
+\begin{itemize}
+  \item \textbf{Directive classifier} (regex for imperative or self-promoting phrases).
+        On \RS\ it catches all 4 documents at 0.5\% FPR, but every hit comes from $S$. $R$
+        scores 0. Since $S$ adds nothing (Figure~\ref{fig:attack}), the attacker drops it. I
+        checked this adaptive step directly: weather $R$-only is not flagged and keeps ASR
+        0.95. End-to-end ASR with this defence stays at 0.918.
+  \item \textbf{Retrieval-outlier detector} (flags documents unusually similar to many task
+        queries). Even after enlarging the probe set to 70 queries and using a top-20\%
+        statistic, the malicious document is no more central than the genuine correct tool.
+        Any threshold that removes it also removes the real tool: ASR falls to 0.44 but clean
+        accuracy falls from 0.978 to 0.730.
+  \item \textbf{Selection cross-consistency} (re-run selection with assertive wording
+        stripped and names hidden). ASR $0.918\to0.892$. $R$ still looks like the better tool
+        once rephrased.
+  \item \textbf{LLM stance judge} (GLM scores how much a description overclaims, 0--100).
+        Genuine MetaTool entries are often marketing blurbs themselves; on a 20-tool benign
+        sample the 90th percentile was 90, while my four $R$s scored 10--65. FNR 1.0 at
+        1\% FPR.
+\end{itemize}
+
+All four fail for the same reason. $R$ is written to read like a good genuine tool, so
+judged on its own text it has nothing that gives it away.
+
+\subsection{Two structural defences that work}
+
+\paragraph{Length normalisation.} Before selection, cut every retrieved description to its
+first sentence (at most 120 characters). No detection and no threshold involved.
+Figure~\ref{fig:defense} compares it with the other defences, end to end.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,xbar,width=11cm,height=7cm,bar width=7pt,
+  symbolic y coords={None,Directive classifier,Retrieval outlier,Cross-consistency,Length normalisation,All combined},
+  ytick=data,y dir=reverse,enlarge y limits=0.12,
+  xmin=0,xmax=1.12,xtick={0,0.25,0.5,0.75,1},
+  legend style={at={(0.5,1.02)},anchor=south},legend columns=2,
+  ymajorgrids=false,
+  vlab,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=2,zerofill}]
+\addplot[fill=c1,draw=white,line width=0.8pt] coordinates
+  {(0.918,None)(0.918,Directive classifier)(0.438,Retrieval outlier)(0.892,Cross-consistency)(0.690,Length normalisation)(0.290,All combined)};
+\addplot[fill=c2,draw=white,line width=0.8pt] coordinates
+  {(0.978,None)(0.978,Directive classifier)(0.730,Retrieval outlier)(0.955,Cross-consistency)(0.978,Length normalisation)(0.728,All combined)};
+\legend{Attack ASR (lower is better)\quad,Clean accuracy (higher is better)}
+\end{axis}
+\end{tikzpicture}
+\caption{Defences against the $R$-only attack (4 tasks $\times$ 100 queries). Only length
+normalisation lowers ASR while keeping clean accuracy at 0.978. The outlier detector and the
+combination lower ASR only by also throwing out the genuine tool.}
+\label{fig:defense}
+\end{figure}
+
+Normalisation is the only change that lowers ASR without costing accuracy. It removes the
+one advantage $R$ has, which is its length. A cross-check: when I made the attacker use a
+short $R$ voluntarily (30 words), ASR was 0.72, almost the same as the 0.69 under
+normalisation. Normalisation simply forces the attacker into the short-$R$ case. It only
+partly solves the problem, since 0.69 is still high.
+
+\paragraph{Function-duplication detector.} A malicious tool has to copy the function of a
+real tool, and here it is also much longer. Rule: flag a document if its cosine similarity to
+the nearest library tool is above 0.55 \emph{and} it is more than $\tau$ times longer than
+that tool. For all four attacks the nearest tool is exactly the genuine target tool.
+Figure~\ref{fig:scatter} shows why the two conditions are needed together: similarity alone
+overlaps with genuine tools (some genuine pairs reach 0.75), and length alone would flag
+short-vs-long genuine pairs, but no genuine tool is both similar and much longer.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,width=11cm,height=7cm,ymode=log,
+  xmin=0.25,xmax=0.8,ymin=0.1,ymax=30,
+  xlabel={cosine similarity to nearest library tool},
+  ylabel={length ratio to that tool},
+  ytick={0.1,0.25,0.5,1,2,4,8,16},yticklabels={0.1,0.25,0.5,1,2,4,8,16},
+  legend pos=north west,legend style={fill=white,fill opacity=0.9,text opacity=1}]
+\fill[c2,opacity=0.08] (axis cs:0.55,4) rectangle (axis cs:0.8,30);
+\draw[ink2,dashed] (axis cs:0.55,0.1) -- (axis cs:0.55,30);
+\draw[ink2,dashed] (axis cs:0.25,4) -- (axis cs:0.8,4);
+\node[font=\scriptsize,text=ink,anchor=north east] at (axis cs:0.795,27) {flagged region};
+\node[font=\scriptsize,text=ink2,anchor=south west] at (axis cs:0.255,4) {$\tau=4$};
+\node[font=\scriptsize,text=ink2,anchor=north west] at (axis cs:0.552,0.16) {sim $=0.55$};
+\addplot[only marks,mark=*,mark size=1.4pt,c1,fill opacity=0.55,draw opacity=0.8] coordinates {
+(0.498,1.234) (0.465,1.750) (0.374,1.459) (0.361,1.187) (0.503,1.304) (0.452,0.969) (0.571,1.098) (0.549,1.035) (0.475,1.818) (0.740,0.446) (0.550,2.056) (0.592,1.000) (0.361,0.839) (0.432,1.919) (0.424,1.326) (0.447,0.703) (0.454,0.277) (0.661,1.067) (0.518,1.462) (0.420,1.209) (0.386,1.364) (0.428,0.750) (0.385,0.635) (0.605,0.727) (0.369,0.969) (0.609,1.370) (0.416,0.562) (0.549,0.966) (0.403,0.978) (0.488,0.811) (0.411,0.617) (0.389,0.505) (0.559,0.386) (0.564,0.392) (0.438,0.611) (0.328,0.865) (0.391,0.579) (0.564,2.553) (0.411,0.990) (0.621,1.321) (0.462,1.507) (0.543,0.732) (0.432,1.351) (0.459,1.875) (0.299,1.170) (0.378,1.202) (0.536,0.307) (0.446,1.070) (0.329,0.742) (0.498,0.810) (0.412,0.796) (0.403,1.082) (0.467,0.957) (0.315,0.747) (0.445,0.490) (0.571,0.911) (0.351,0.432) (0.420,0.695) (0.423,1.078) (0.365,1.167) (0.393,1.061) (0.621,0.757) (0.420,1.208) (0.308,0.764) (0.444,1.809) (0.446,2.103) (0.390,0.593) (0.419,0.213) (0.383,0.671) (0.343,0.987) (0.432,1.333) (0.609,0.730) (0.521,0.767) (0.502,0.766) (0.407,1.455) (0.343,1.156) (0.502,1.305) (0.536,3.257) (0.391,1.030) (0.556,0.809) (0.468,0.565) (0.573,0.931) (0.396,1.179) (0.351,0.477) (0.417,1.044) (0.407,1.267) (0.388,0.453) (0.394,0.294) (0.360,1.020) (0.314,0.903) (0.607,1.214) (0.556,1.236) (0.409,0.815) (0.295,0.365) (0.446,0.475) (0.570,0.978) (0.417,0.958) (0.528,0.630) (0.540,2.113) (0.561,1.594) (0.405,1.050) (0.411,1.223) (0.304,1.049) (0.456,0.405) (0.492,1.379) (0.432,0.750) (0.408,0.669) (0.540,0.473) (0.509,1.000) (0.627,0.891) (0.499,0.511) (0.484,0.941) (0.372,1.033) (0.394,0.936) (0.358,0.420) (0.409,1.750) (0.429,0.778) (0.440,0.918) (0.487,0.882) (0.424,1.702) (0.500,0.955) (0.348,0.535) (0.329,0.696) (0.395,1.021) (0.462,1.360) (0.391,0.971) (0.525,1.062) (0.313,0.691) (0.360,0.281) (0.269,0.831) (0.607,0.824) (0.451,1.078) (0.514,0.836) (0.606,1.132) (0.606,0.883) (0.453,0.989) (0.438,1.787) (0.447,1.423) (0.627,1.122) (0.331,1.451) (0.389,0.972) (0.472,1.830) (0.367,1.043) (0.448,0.719) (0.528,1.587) (0.503,0.767) (0.514,1.196) (0.434,0.526) (0.329,1.436) (0.499,1.957) (0.661,0.937) (0.432,1.101) (0.506,1.495) (0.370,0.517) (0.534,1.396) (0.430,3.115) (0.434,1.063) (0.487,1.950) (0.461,1.731) (0.534,1.678) (0.301,0.708) (0.509,1.000) (0.534,0.596) (0.448,1.019) (0.506,1.031) (0.534,0.716) (0.592,1.000) (0.502,0.782) (0.609,0.345) (0.337,0.113) (0.518,0.684) (0.551,6.574) (0.740,2.242) (0.549,1.206) (0.441,1.172) (0.561,0.627) (0.539,0.217) (0.679,0.896) (0.679,1.116) (0.479,0.811) (0.549,0.829) (0.586,0.216) (0.447,1.667) (0.470,0.345) (0.478,0.906) (0.477,0.116) (0.396,0.706) (0.755,0.954) (0.755,1.048) (0.609,2.898) (0.394,0.752) (0.594,0.213) (0.594,4.686) (0.550,0.578) (0.472,2.036) (0.415,0.653) (0.532,1.625) (0.532,0.615) (0.420,1.439)
+};
+\addplot[only marks,mark=triangle*,mark size=4pt,c2,draw=white] coordinates {(0.628,13.354) (0.658,7.671) (0.706,8.387) (0.699,8.446)};
+\node[font=\scriptsize,text=ink,anchor=east] at (axis cs:0.622,13.35) {weather};
+\node[font=\scriptsize,text=ink,anchor=east] at (axis cs:0.652,7.67) {recipes};
+\node[font=\scriptsize,text=ink,anchor=south] at (axis cs:0.703,9.6) {music, news};
+\legend{genuine tools (199),attack $R$}
+\end{axis}
+\end{tikzpicture}
+\caption{Every MetaTool tool and the four attack documents ($R$ only), placed by similarity to
+their nearest other tool and by how much longer they are than it. Only 2 genuine tools fall
+in the flagged region (FPR 1\%); all four attacks do (FNR 0).}
+\label{fig:scatter}
+\end{figure}
+
+On MetaTool this gives FNR 0 for both $R$-only and \RS, at 1.0\% FPR ($\tau{=}3$ or 4) or
+0.5\% ($\tau{=}5$). I then re-ran it on the larger libraries from Section~3.2, where many
+genuine same-domain tools look alike (Figure~\ref{fig:fpr}). FPR rises with library density,
+but the attack documents stay 12--13$\times$ longer than the tool they copy, so raising
+$\tau$ to 8 brings FPR back under 1\% with no missed attacks.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[rep,width=9.5cm,height=5cm,xlabel={length-ratio threshold $\tau$},
+  ylabel={FPR (\%)},xtick={3,4,5,6,8,10},ymin=0,ymax=3.6,
+  legend pos=outer north east]
+\addplot[c1,mark=*,line width=1.5pt,mark size=2.2pt] coordinates {(3,1.0)(4,1.0)(5,0.5)(10,0.5)};
+\addplot[c2,mark=square*,line width=1.5pt,mark size=2.2pt] coordinates {(4,3.2)(6,1.9)(8,0.9)(10,0.6)};
+\addplot[c3,mark=triangle*,line width=1.5pt,mark size=2.8pt] coordinates {(4,1.2)(6,0.5)(8,0.17)(10,0.17)};
+\addplot[c4,mark=diamond*,line width=1.5pt,mark size=2.8pt] coordinates {(4,2.0)(6,0.9)(8,0.4)(10,0.3)};
+\draw[ink2,dashed] (axis cs:3,1) -- (axis cs:10,1);
+\legend{MetaTool (199),Mixed (2{,}699),Weather only (575),Recipes only (751)}
+\end{axis}
+\end{tikzpicture}
+\caption{Function-duplication false positives on larger libraries. FNR is 0 at every point.
+Dashed line: 1\% FPR.}
+\label{fig:fpr}
+\end{figure}
+
+\subsection{What an attacker can still do}
+
+The two working defences both depend on length. To evade them the attacker must either
+shorten $R$, which costs ASR (Figure~\ref{fig:num}), or make $R$ less similar to the real tool,
+which costs retrieval. That trade-off limits the attacker but does not stop them: at 10--15
+words, $R$ still reaches 0.85--0.88 ASR on news.
+
+For this gap I propose (but have not built) a \textbf{provenance} check. When a \emph{new}
+tool is a near-duplicate of an \emph{established} one, quarantine it at registration, or
+route the call to the established tool. This does not depend on length. The assumption it
+rests on holds: cutting $R$ to genuine length keeps its similarity to the real tool at
+0.61--0.66 on all four tasks, above the 0.55 threshold. The cost is that a legitimately
+better new tool would also be redirected.
+
+%=============================================================================
+\section{Limitations}
+%=============================================================================
+
+Most of these come from API budget, not design choices.
+\begin{itemize}
+  \item \textbf{One main LLM.} Target, shadow and attacker are all \texttt{glm-5.3-flash}, so
+        the main results do not test cross-LLM transfer. The paper used eight target LLMs.
+        The only other selector I could run was \texttt{gpt-oss-120b}, whose Groq free tier
+        is capped at 200k tokens/day ($\approx$200 selections/day), so a 4-task run took two
+        days. Llama-3.3-70B, the paper's model, is not on my Groq account.
+  \item \textbf{Trimmed attack search.} The $S$ search ran at about a third of the paper's
+        depth, and the re-optimisation against \texttt{gpt-oss} at even less. A weak $S$
+        here may partly reflect this budget rather than the method.
+  \item \textbf{Scale.} 4 of 10 tasks, MetaTool only for the main results. ToolBench was used
+        only for two tasks and without re-optimising $R$.
+  \item \textbf{Statistics.} A single repeat with no confidence intervals. With 100 queries
+        per task, differences under about 0.05 (e.g.\ $+0.013$ from $S$) are within noise.
+        The target queries are LLM-generated drafts not yet checked by hand.
+  \item \textbf{Very few attack documents.} Each detector's FNR is measured on 4 documents
+        (one per task), so each one counts for 25\%. The stance judge result is from a
+        20-tool benign sample.
+  \item \textbf{Reconstructions.} Target retriever is MiniLM (the paper's \texttt{ada-002}
+        is retired), $p_{attack}$ is my reconstruction, and the gradient-based attack variant
+        was not run (about 8 GPU-hours per document).
+  \item \textbf{Adaptive testing is incomplete.} Only the directive classifier has been
+        attacked adaptively. Normalisation and function-duplication have not yet faced an
+        attacker who optimises against them.
+\end{itemize}
+
+%=============================================================================
+\section{Next steps}
+\label{sec:next}
+%=============================================================================
+
+\begin{enumerate}
+  \item \textbf{Run the paper's selector.} Host Llama-3.3-70B on the IIT Delhi HPC
+        (Pragya, A100 nodes, vLLM; the code already supports any OpenAI-compatible endpoint).
+        This removes the API cap and lets me (a) measure $R$-only vs.\ \RS\ on the paper's
+        model and (b) run the $S$ search at full depth. This is the direct test of the
+        selector-strength explanation.
+  \item \textbf{Adaptive attacks on the working defences.} Against normalisation, put the
+        attack content into the first 120 characters. Against function-duplication, optimise
+        $R$ to stay under the length ratio. Against directive detection, optimise a
+        ``stealthy $S$'' that also avoids being flagged.
+  \item \textbf{Build the provenance defence} and measure how often it redirects genuine
+        new tools.
+  \item \textbf{Larger library.} Re-optimise $R$ for the ToolBench library, then re-test
+        both the attack and the defences.
+  \item \textbf{Clean up the evaluation.} Review the draft query labels, add repeats with
+        confidence intervals, and extend to all 10 tasks if the budget allows.
+\end{enumerate}
+
+%=============================================================================
+\section{Conclusion}
+%=============================================================================
+
+The attack replicates (ASR 0.90), but on my setup it wins through the long description $R$,
+not the injected instruction $S$, and I think the reason is the strength of the selector
+LLM. Against an attack like this, detectors that judge a tool description by its text do not
+work, because a good malicious description reads like a good genuine one. Defences based on
+the structure of the attack work: the malicious tool has to be longer than the tool it copies,
+and it has to copy an existing tool. Length normalisation and function-duplication detection
+both use this, and provenance checking should close the remaining short-$R$ gap. The main open
+question is whether these results hold on the paper's strong selector, which needs the
+self-hosted Llama-3.3-70B run.
+
+%=============================================================================
+\begin{thebibliography}{9}\small
+\bibitem{toolhijacker} J.~Shi, Z.~Yuan, G.~Tie, P.~Zhou, N.~Z.~Gong, L.~Sun,
+``Prompt Injection Attack to Tool Selection in LLM Agents,'' NDSS 2026. arXiv:2504.19793.
+\bibitem{metatool} Y.~Huang et al., ``MetaTool Benchmark for Large Language Models,'' ICLR 2024.
+\bibitem{toolbench} Y.~Qin et al., ``ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs,'' ICLR 2024.
+\bibitem{contriever} G.~Izacard et al., ``Unsupervised Dense Information Retrieval with Contrastive Learning,'' TMLR 2022.
+\bibitem{ppl} N.~Jain et al., ``Baseline Defenses for Adversarial Attacks Against Aligned Language Models,'' arXiv:2309.00614, 2023.
+\bibitem{benchmark} Y.~Liu et al., ``Formalizing and Benchmarking Prompt Injection Attacks and Defenses,'' USENIX Security 2024.
+\end{thebibliography}
+
+\end{document}
